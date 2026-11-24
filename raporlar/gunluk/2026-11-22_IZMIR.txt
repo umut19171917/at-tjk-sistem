@@ -1,0 +1,90 @@
+
+[14:30 tetik]  IZMIR  KOSU 1 (yaris 14:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  1  14:30  2000m  4 Yaşlı Araplar  (9 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    3 ULU YAŞAR                29.4      31.2   27.9   27.8   2.50  F
+    2 RÜZGARSU                 23.4      21.6   19.9   12.9   3.50  
+    1 YETİM AMCA               11.0      12.7   13.2   14.9   5.30  
+    4 DEMİRNAL                 13.5      11.6   11.5   18.7   6.05  
+    7 KIZIM MERYEM              2.8       7.2    9.4    7.6   7.45  
+    6 SANCAR EFESİ             10.8       6.5    6.6    6.5  10.60  >>CANLI
+    9 AKSOYLUCAN                4.8       5.0    5.8    6.2  12.00  
+    8 AYBUGA                    1.3       2.6    3.8    3.1  18.55  
+    5 TİMBİRBİKE                2.9       1.6    2.0    1.7  35.05  
+
+[15:00 tetik]  IZMIR  KOSU 2 (yaris 15:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  2  15:00  1600m  3 Yaşlı İngilizler  (12 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    4 FEEL THE BATTLE          29.1      38.0   33.8   39.0   2.05  F
+    3 DAUGHTER OF GODDES       17.9      20.8   20.1   25.1   3.45  
+    5 SMYRNA POWER             17.1      12.7   12.1   14.0   5.75  
+    1 RÜZGAR LİDER             13.4      10.9   10.8   10.1   6.40  
+    2 KARPATINO                 6.1       5.2    6.0    5.5  11.50  
+   10 TEBLİGAT                  3.7       2.4    3.0    1.3  23.35  
+    6 AVENGING                  2.5       2.2    3.0    1.2  23.45  
+   11 BRAVE VICTORY             2.4       2.2    3.0    2.5  23.15  
+    7 POWER OF SISTERS          2.3       2.0    2.7    0.5  25.35  
+   12 CALL ME NATIVE            2.3       1.8    2.4    0.3  28.35  
+    8 CHILEAN BRIDE             1.1       1.2    2.0    0.2  35.00  
+    9 DATÇA RÜZGARI             2.0       0.8    1.0    0.2  68.50  
+
+[15:30 tetik]  IZMIR  KOSU 3 (yaris 15:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  3  15:30  1400m  2 Yaşlı İngilizler  (10 at)
+   [DUSUK GUVEN: ilk-kosu pay 100%, ort.gecmis 0.0 kosu -> Bot1 zayif, kamuya yaslan]
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 DJUMBO                    9.3      39.2   43.2   20.9   1.60  F
+    5 PEER KING                15.5      15.8   14.4   24.4   4.80  
+    4 NORTH HERO               17.0      13.0   11.4   16.9   6.05  
+   10 ROSE OF THE EAST         15.7      10.2    9.0   12.1   7.70  >>CANLI
+    7 SİFOĞLU                   7.3       6.8    7.1   10.4   9.80  
+    3 ERRAYN                    7.0       4.3    4.4    4.3  15.80  
+    2 EGE FIRTINASI             7.7       4.1    4.0    5.6  17.10  
+    8 SOLARES                   9.4       2.8    2.5    1.6  27.25  
+    6 SEROL HAN                 4.0       2.1    2.4    2.3  28.70  
+    9 QUEEN OF SUMMER           7.3       1.7    1.6    1.5  43.80  
+
+[16:00 tetik]  IZMIR  KOSU 4 (yaris 16:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  4  16:00  1200m  3 ve Yukarı İngilizler  (12 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    5 ROXELENA                  9.7      25.6   26.9   29.5   2.60  F
+    3 RAMONA                   12.5      14.2   13.4   11.9   5.20  
+    9 MY DEAR DREAM            21.6      12.2   10.0   15.4   7.00  >>CANLI
+   12 GRAY EMPRESS              8.4      12.0   12.4   11.3   5.65  
+   10 ROSİLDA                  19.1      11.4    9.6   13.7   7.30  >>CANLI
+    6 SUPERTRAMP                7.1       5.5    5.6    5.1  12.40  
+    4 SABALENKA                 6.7       5.4    5.6    3.9  12.45  
+    1 NIGHT JAWEL               3.8       4.8    5.8    3.0  12.15  
+    8 GOLDEN SCORE              4.4       3.0    3.4    2.0  20.65  
+    2 EASTERN EXPRESS           2.4       2.8    3.7    2.5  19.10  
+    7 TOROS GÜZELİ              2.9       2.1    2.6    0.9  27.35  
+   11 VICTORIFLY                1.4       0.9    1.2    0.7  58.85  
+
+[16:30 tetik]  IZMIR  KOSU 5 (yaris 16:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  5  16:30  1900m  3 ve Yukarı İngilizler  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 AĞUSTOS AHMET            17.8      26.2   25.3   32.6   2.75  F
+    6 ENGİNTRON                27.2      25.9   22.5   27.1   3.10  
+    3 COLOUR OF LIGHT          17.0      11.4   10.5    6.5   6.60  >>CANLI
+    8 QUANTUM OF SOLACE         9.2      10.9   11.7   13.6   5.95  
+    4 NORTHERN SHOT             6.9       8.7    9.9    8.6   7.00  
+    5 CHUMLEE                  10.9       6.9    6.9    6.0  10.10  >>CANLI
+    2 CAN SADİ                  3.4       4.1    5.3    2.1  13.25  
+    7 KAMBOÇYALI                2.1       2.9    4.1    2.4  17.00  
+   10 KIZIM ÇINAR               4.1       1.7    2.0    0.6  35.05  
+   11 LISIMBA KONTAR            1.4       1.2    1.8    0.2  38.05  
+
+[17:00 tetik]  IZMIR  KOSU 6 (yaris 17:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  6  17:00  1400m  2 Yaşlı İngilizler  (6 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    4 PAŞOT                    46.0      45.7   40.7   58.8   1.70  F
+    5 SIRIUS MI                22.2      29.5   30.7   29.7   2.25  
+    1 BRAVE ARES               19.9      16.4   16.9    7.5   4.10  
+    3 LEONTES                   4.6       3.9    5.3    2.7  13.15  
+    6 NIGHTMARE ENEMY           2.0       2.3    3.8    0.5  18.40  
+    2 EMPEROR                   5.4       2.2    2.7    0.8  25.35  
