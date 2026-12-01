@@ -1,0 +1,95 @@
+
+[15:30 tetik]  ISTANBUL  KOSU 4 (yaris 15:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  4  15:30  2200m  3 ve Yukarı İngilizler  (12 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    8 DANCING KING              8.8      19.6   20.5   13.0   3.40  F
+    4 VALTROX                  14.3      16.3   14.9   16.8   4.70  
+    1 ANGLE RISING             22.1      15.3   12.5   13.2   5.60  >>CANLI
+    3 VENUS DOOM               11.4      10.4    9.8   12.7   7.15  
+    5 CROWN JEWEL               9.7       8.4    8.1   11.2   8.60  
+    2 FINALLY ITS TIME         14.4       7.3    6.3    7.8  11.05  >>CANLI
+    9 MR HERMES                 4.4       5.3    6.0    6.1  11.65  
+    7 BOLD RUNNER               3.6       4.3    5.0    4.8  13.85  
+   12 REDATIVE                  2.9       4.1    5.1    4.6  13.65  
+   11 DRAGON BREATH             1.6       3.6    5.2    4.0  13.55  
+    6 RETTILINEO FINALE         5.3       3.0    3.2    3.1  22.00  
+   10 SARILAR KIZI              1.5       2.4    3.4    2.5  20.35  
+
+[16:00 tetik]  ISTANBUL  KOSU 5 (yaris 16:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  5  16:00  1400m  3 Yaşlı Araplar  (13 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 ÖZGÜN BAŞKAN             27.6      24.0   19.9   21.7   3.50  F
+    6 MESTAN                    5.5      12.5   13.6   14.2   5.10  
+    3 KOCA KAPTAN              13.0      10.1    9.3   11.3   7.50  
+   13 ATEŞİZİ                   6.0       8.7    9.2   12.4   7.55  
+    1 UZBOYLU                   7.8       8.0    8.0    7.6   8.65  
+   12 TÜMÇIKMAZ                10.5       7.9    7.5    4.1   9.25  
+   10 PESENHAN                  2.4       6.0    7.4    7.5   9.45  
+    7 BALBEYİM                  5.0       5.3    5.6    4.9  12.35  
+    4 İZOTOP                    9.4       4.6    4.3    4.3  16.05  
+   11 ERYÜREKLİ                 1.8       4.4    5.7    4.4  12.25  
+    9 YÜREK ŞAH                 4.8       3.7    3.9    3.2  17.70  
+    5 KARAT                     2.6       2.7    3.1    2.5  22.10  
+    8 KAYALARIN ASLANI          3.6       2.1    2.3    1.9  29.90  
+
+[16:30 tetik]  ISTANBUL  KOSU 6 (yaris 16:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  6  16:30  1400m  2 Yaşlı İngilizler  (8 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    6 OKAMİ                    24.9      31.7   29.2   31.3   2.10  F
+    3 ASİL KRALİÇE             22.0      19.9   18.3   23.6   3.35  
+    4 GIANT WAVE               12.9      15.8   16.4   29.3   3.75  
+    2 LEOPARDESS               17.5      12.5   11.8    4.9   5.20  
+    1 HAVASUPAI                 5.2       9.3   11.8    2.4   5.20  
+    7 JOYFUL KING               9.9       4.7    4.8    2.9  12.85  
+    8 ARISTOCAT                 3.5       3.8    5.0    4.4  12.20  
+    5 NALDÖKEN                  4.2       2.3    2.8    1.3  22.30  
+
+[17:00 tetik]  ISTANBUL  KOSU 7 (yaris 17:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  7  17:00  1200m  3 ve Yukarı İngilizler  (8 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 KIZILCAHAMAM BEYİ        32.4      36.3   32.4    -     2.20  F
+    4 LIVE YOUR FREEDOM        15.2      19.9   20.7    -     3.45  
+    7 SANDUHAN                 15.7      16.2   16.4    -     4.35  
+    3 TURKISH PUNCH            18.0      14.0   13.6    -     5.25  
+    5 WINNER GETS IT ALL        7.2       4.9    5.6    -    12.85  
+    2 BELLICOSO                 4.2       3.4    4.4    -    16.35  
+    8 OPPENHEIMER               3.6       2.7    3.6    -    19.80  
+    6 POLPOO                    3.7       2.6    3.4    -    21.10  
+
+[17:30 tetik]  ISTANBUL  KOSU 8 (yaris 17:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  8  17:30  1400m  3 Yaşlı Araplar  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    3 BEDRAN BEY               21.1      26.6   24.9    -     2.80  F
+    1 KORMAN ŞAH               27.2      18.0   15.9    -     4.40  >>CANLI
+    6 LA MIRAGE                13.8      17.9   17.9    -     3.90  
+    5 KARACA SELÇUK             8.8      12.9   13.8    -     5.05  
+   10 ZEYTİN DİBİ              12.9      10.2   10.1    -     6.90  
+    8 NURİYE YENGE              6.3       5.4    6.0    -    11.70  
+    9 USUNBİKE                  3.0       3.0    3.7    -    19.05  
+    2 BAŞKATAY                  3.5       2.4    2.9    -    24.25  
+    4 HÜRŞANINOĞLU              1.8       2.1    2.9    -    24.35  
+    7 RÜZGARSELİ                1.6       1.5    2.0    -    35.10  
+
+[18:00 tetik]  ISTANBUL  KOSU 9 (yaris 18:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  9  18:00  1400m  3 Yaşlı İngilizler  (14 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+   10 THIS CHARMING MAN        14.3      22.4   20.5    -     3.40  F
+    5 COME AND SEE             15.1      13.7   12.0    -     5.80  
+   11 CHICA BRAVA               5.8      12.2   13.5    -     5.15  
+    4 ANGEL OF TIME            12.1      10.4    9.4    -     7.40  
+    6 ALPHA JUNIOR              7.9       6.8    6.7    -    10.35  
+   12 GRANDE TEMPESTA           3.3       5.3    6.5    -    10.80  
+    9 HEAVEN LIGHT              5.1       5.3    5.7    -    12.15  
+    2 SHENRON                   7.3       4.7    4.6    -    15.15  
+   14 MYSTERY BOUNTY            3.0       4.4    5.4    -    12.95  
+   15 BEETHOVEN                 3.0       4.3    5.2    -    13.30  
+    3 BIG AVALANCHE            11.5       4.2    3.6    -    19.10  >>CANLI
+    8 MISS CALIFORNIA           4.1       2.5    2.8    -    25.15  
+    7 EL REY ESCORPİON          4.5       2.3    2.4    -    28.60  
+   13 IRON CLEM                 3.0       1.4    1.6    -    44.70  
