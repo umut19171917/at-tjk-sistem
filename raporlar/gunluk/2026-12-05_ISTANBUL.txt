@@ -1,0 +1,91 @@
+
+[18:30 tetik]  ISTANBUL  KOSU 2 (yaris 18:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  2  18:30  2100m  3 Yaşlı İngilizler  (6 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 SARUNAS                  31.7      36.2   33.7   39.8   2.05  F
+    1 MAKİNİST                 20.1      28.6   29.4   33.0   2.35  
+    3 VENUS DOOM               29.2      18.8   17.1   17.5   4.05  >>CANLI
+    4 MR HERMES                10.5      10.0   11.3    7.5   6.10  
+    6 SWEET LADY                5.9       3.7    4.5    1.4  15.25  
+    5 MY HAZEL EYES             2.7       2.7    4.0    0.8  17.15  
+
+[19:00 tetik]  ISTANBUL  KOSU 3 (yaris 19:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  3  19:00  1200m  3 ve Yukarı İngilizler  (11 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 ARNAVUT KIZ               6.2      24.2   27.9   11.9   2.50  F
+    2 KYLIE VOM ELBE           12.8      23.1   22.1   23.9   3.15  
+    8 LADY BEGÜM               17.4      11.4    9.6   12.3   7.25  >>CANLI
+    3 BOUNDLESS POWER          24.5      10.9    8.5   12.5   8.25  >>CANLI
+    4 HERKHAN STAR              7.1       8.3    8.6   13.7   8.10  
+    7 ANGEL OF TIME            12.4       6.5    5.7    8.9  12.15  >>CANLI
+   10 HEAVEN LIGHT              8.8       5.8    5.6    5.1  12.40  
+   11 NO MORE SORROW            3.4       3.7    4.3    4.8  16.10  
+    6 HAMA DESTINATION          3.3       2.2    2.5    2.6  27.40  
+    5 ANGEL QUEST               2.1       2.1    2.7    1.5  25.80  
+    9 SHELDON                   2.0       1.8    2.3    2.7  30.35  
+
+[19:30 tetik]  ISTANBUL  KOSU 4 (yaris 19:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  4  19:30  1400m  4 ve Yukarı Araplar  (13 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+   12 GELİLEO                   9.3      32.0   33.6   39.2   1.70  F
+    3 HARESE                   19.3      19.8   17.9   18.9   3.20  
+    8 PENÇSİR                  14.1      18.7   17.9    3.1   3.20  
+    1 CEBELTUNA                13.1       6.0    5.6    7.4  10.20  >>CANLI
+   10 GÜMBÜR ŞAH               10.0       5.0    4.8    8.7  11.90  
+    6 KOŞAN NUR                 6.6       4.3    4.5    5.3  12.75  
+   13 ÖNCÜER                    6.7       3.7    3.8    6.8  14.90  
+    2 GÜROBASI                  4.8       2.7    3.0    1.4  19.30  
+    5 KAFKAESQUE                5.3       2.0    2.2    2.5  26.55  
+    4 SİNSİNATEŞİ               2.3       1.7    2.1    3.1  27.45  
+    7 SUBİKE                    2.9       1.5    1.8    1.0  32.20  
+    9 LEONİDAS                  3.6       1.3    1.4    1.6  39.95  
+   11 EGETAY                    2.0       1.2    1.5    1.1  37.85  
+
+[20:00 tetik]  ISTANBUL  KOSU 5 (yaris 20:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  5  20:00  1500m  2 Yaşlı İngilizler  (11 at)
+   [DUSUK GUVEN: ilk-kosu pay 0%, ort.gecmis 2.4 kosu -> Bot1 zayif, kamuya yaslan]
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    3 IRON ANGEL               14.6      20.1   19.2   25.7   3.25  F
+    8 SHINO                    11.1      18.3   18.7   20.2   3.35  
+    2 IMPERATORE               18.5      15.5   13.7   15.1   4.55  
+    4 MACAPA                   12.8       9.9    9.3   10.2   6.70  
+    9 TIME TO VICTORY           7.0       9.3   10.2   10.3   6.15  
+    1 APARAJİTO                 9.8       9.2    9.3    8.3   6.75  
+    5 NEVER EVER                5.8       8.9   10.2    2.1   6.15  
+   10 VIZCAYA                   6.1       3.6    3.9    3.6  16.15  
+    7 RUN OF HONOUR             5.5       2.7    2.9    2.9  21.30  
+   11 LOS TRALITOS              5.6       1.3    1.3    0.6  47.60  
+    6 OĞLUM DORA                3.2       1.1    1.3    0.9  47.30  
+
+[20:30 tetik]  ISTANBUL  KOSU 6 (yaris 20:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  6  20:30  1300m  3 Yaşlı Araplar  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    4 GÜRDALHAN                21.2      42.2   39.9   41.2   1.60  F
+    9 SERGÜZEŞT                16.2      14.4   13.7   18.3   4.65  
+    3 ERHANHAN                  6.6      10.2   11.3   17.0   5.65  
+    5 YALNIZ AŞIK              19.9       7.7    6.9    8.3   9.25  >>CANLI
+    6 HIZLI KRAL                4.6       6.7    7.8    6.5   8.20  
+    8 DÜZ KOŞU                  3.6       6.4    7.8    0.8   8.20  
+    1 PAMİRALP                 16.1       6.1    5.6    3.7  11.35  >>CANLI
+    2 ERENAĞAM                  7.5       3.9    4.1    3.3  15.65  
+   10 MÜŞKÜLPESENT              2.3       1.2    1.5    0.2  42.85  
+    7 TİBET ASLANI              2.1       1.2    1.5    0.8  42.80  
+
+[21:00 tetik]  ISTANBUL  KOSU 7 (yaris 21:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  7  21:00  1400m  2 Yaşlı İngilizler  (9 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 BREAK MY HEART           34.8      36.6   30.2    -     2.30  F
+    7 LET IT BURN               8.1      18.5   21.0    -     3.30  
+    6 PASADENA                 17.6      14.1   13.0    -     5.35  
+    4 KING LEGACY               4.7       9.4   11.7    -     5.95  
+    3 TOUCH THE MAGIC          12.8       8.5    8.2    -     8.50  >>CANLI
+    8 MISTER EZEL               1.5       3.9    6.2    -    11.15  
+    9 PRAVDA                    4.6       3.8    4.5    -    15.60  
+    5 OTTOMAN                   7.7       3.6    3.7    -    18.95  
+    2 BACKTRACK                 8.1       1.6    1.6    -    44.30  

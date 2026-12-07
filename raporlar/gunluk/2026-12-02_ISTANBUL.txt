@@ -1,0 +1,15 @@
+
+[14:26 tetik]  ISTANBUL  KOSU 1 (yaris 14:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  1  14:30  1400m  4 Yaşlı Araplar  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    4 DOĞUYURT                 48.4      46.5   39.5   50.2   1.75  F
+    2 AYAZ DEFNE               13.2      14.3   14.7   11.5   4.70  
+    6 AL SEHER                 11.2      11.4   12.0   15.5   5.75  
+    1 KALEM KIRAN               5.7       7.2    8.5    9.3   8.15  
+    8 YAĞIZ TURBO               7.4       6.3    7.1    5.9   9.80  
+    5 GÖKSAGUN                  3.1       4.4    5.7    2.0  12.10  
+    3 KIR PAPATYASI             3.6       3.9    4.8    2.9  14.35  
+   10 YALIKIZI                  4.2       2.1    2.4    0.9  28.45  
+    7 SONZEYBEK                 1.8       2.0    2.8    1.1  24.80  
+    9 SEVDA ŞAMPİYONU           1.4       1.7    2.5    0.6  27.40  

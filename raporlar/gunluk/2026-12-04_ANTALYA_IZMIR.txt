@@ -1,0 +1,183 @@
+
+[15:00 tetik]  ANTALYA  KOSU 1 (yaris 15:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  1  15:00  2000m  4 Yaşlı Araplar  (8 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 ATEŞ REİSİ               22.4      42.0   41.0    -     1.70  F
+    2 UZUNKÖPRÜ                16.7      20.2   20.2    -     3.45  
+    4 KOCAMUTLU                30.8      16.3   14.5    -     4.80  >>CANLI
+    6 KEMİK KAPTAN             12.5       7.8    7.9    -     8.80  >>CANLI
+    5 AFŞARBEY                  6.4       6.4    7.3    -     9.50  
+    3 Bİ ANKA                   6.3       3.5    3.9    -    17.85  
+    7 ASIM EFE                  3.4       1.9    2.3    -    29.95  
+    8 FAHRUNİSA                 1.4       1.9    2.7    -    26.00  
+
+[15:30 tetik]  ANTALYA  KOSU 2 (yaris 15:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  2  15:30  1300m  3 Yaşlı Araplar  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    9 MOSKOVALI TANYA          28.6      43.3   39.8   36.1   1.75  F
+   11 VİÇE HANIM                7.6      12.2   13.6   13.3   5.10  
+    1 ÇİLDUTAY                 16.9      11.6   11.1   13.5   6.25  >>CANLI
+    5 FERATUN                  14.8      11.0   10.8   12.3   6.45  
+    3 BUZLUBADEM               11.4       7.8    8.0    7.2   8.70  
+    6 GÜZEL BANU                4.6       4.7    5.5    5.3  12.60  
+   10 ÜZMEZ                     5.5       3.8    4.3    5.4  16.00  
+    7 HÜMANIN GÜLÜ              2.5       2.7    3.4    3.5  20.25  
+    2 AYOLA                     3.7       1.7    1.9    1.9  35.70  
+    4 ENDAMLITAY                4.3       1.3    1.4    0.9  48.65  
+
+[17:30 tetik]  ANTALYA  KOSU 6 (yaris 17:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  6  17:30  1300m  3 Yaşlı Araplar  (12 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    5 GÖREN ABLA               30.8      58.2   53.1   77.5   1.20  F
+    7 İNEGÖL                    5.7       7.2    8.3    6.2   7.65  
+    2 BAŞKUT ANA               14.3       6.4    6.2    4.8  10.30  >>CANLI
+   10 SİNDELHÖYÜK               1.7       5.8    8.3    0.5   7.65  
+    4 GÖKSU KATUN              11.3       5.0    5.0    3.2  12.70  >>CANLI
+    1 BANGU                     7.2       4.7    5.1    1.8  12.60  
+    3 ATAKÖY GÜZELİ             9.4       3.7    3.8    2.1  16.80  
+    9 NİLPERİ                   6.9       3.4    3.6    1.4  17.65  
+    6 HATUNUM SULTAN            6.8       2.9    3.2    1.7  20.20  
+   12 YAĞMUR ECE                3.2       1.0    1.2    0.3  51.40  
+    8 MADAM BONANZA             1.4       0.9    1.2    0.2  51.00  
+   11 VENÜS YILDIZI             1.3       0.7    1.0    0.2  66.80  
+
+[17:45 tetik]  IZMIR  KOSU 1 (yaris 17:45)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  1  17:45  1600m  2 Yaşlı İngilizler  (8 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    5 HEART OF ÖNER            34.3      59.7   55.8   57.6   1.25  F
+    3 ERRAYN                   17.7      11.0   10.9   10.9   6.40  >>CANLI
+    8 DO IT FOR LOVE           12.7       7.5    7.8    5.1   8.95  >>CANLI
+    4 HAN YUSUF                 8.0       6.3    7.4   10.5   9.45  
+    2 DRAGON BLAZE             11.1       5.1    5.4    4.6  13.00  >>CANLI
+    7 VICTORY DRUNKEN           8.5       5.0    5.6    6.4  12.50  
+    1 AKARCA URAS               5.2       3.9    4.9    4.0  14.35  
+    6 PRODUCER MAN              2.4       1.6    2.3    0.9  30.50  
+
+[18:00 tetik]  ANTALYA  KOSU 7 (yaris 18:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  7  18:00  1400m  3 Yaşlı Araplar  (18 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    3 KARAKÖPRÜ ATEŞİ          14.6      27.4   25.0   23.7   2.50  F
+    2 ALAZVUR                   6.1       9.9   10.3    9.0   6.10  
+    1 SEYYARETAY               16.5       9.2    7.9   10.9   7.90  >>CANLI
+    6 YÜCEALP                  11.0       7.4    6.8   11.4   9.25  >>CANLI
+    9 DOSTCAN                   3.8       7.3    8.1    6.8   7.75  
+    7 TERZİCAN                  3.1       7.0    8.1    2.9   7.75  
+    8 TOSBEY                    6.6       5.1    5.0    6.2  12.40  
+   10 YALIN ATEŞ                6.3       5.1    5.1    4.8  12.30  
+    4 AL ZEYNO                  8.2       4.7    4.5    6.4  14.05  
+    5 ALARASİ                   5.2       4.1    4.2    6.6  14.90  
+   13 KAYANİLİM                 4.5       2.4    2.4    2.5  25.65  
+   16 CİHANDERE                 2.6       2.1    2.4    2.3  25.85  
+   17 GÖKKILIÇ                  0.9       1.8    2.4    0.3  25.85  
+   11 FATİHİNASLANI             1.7       1.5    1.8    2.0  33.95  
+   15 YAĞIZSOY                  5.1       1.5    1.5    1.3  41.85  
+   14 ADANALI DEMİR             1.4       1.5    1.8    1.2  34.15  
+   12 SOSAN AĞA                 1.7       1.4    1.7    1.4  35.75  
+   18 ŞENERHAN                  0.6       0.7    0.9    0.5  67.70  
+
+[18:30 tetik]  IZMIR  KOSU 2 (yaris 18:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  2  18:30  1900m  4 Yaşlı Araplar  (9 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    1 AVANOS EFESİ             28.3      45.5   43.2   52.3   1.60  F
+    5 KOPUK UÇURTMA            21.2      19.3   18.7   21.3   3.70  
+    2 ERSELEFE                 16.5      17.9   18.2   10.9   3.80  
+    8 AŞKBAZ                    8.4       6.0    6.7    8.5  10.40  
+    4 CİHAN ŞAHI                7.4       3.8    4.2    2.5  16.35  
+    6 GÜNDEĞER                  3.2       2.7    3.4    1.9  20.15  
+    9 SUARTE                    6.0       1.8    2.0    0.6  33.95  
+    3 AYBUGA                    3.7       1.7    2.1    1.4  33.35  
+    7 GÜRLER EFE                5.2       1.2    1.4    0.6  49.10  
+
+[19:00 tetik]  IZMIR  KOSU 3 (yaris 19:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  3  19:00  1600m  3 Yaşlı Araplar  (11 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    6 TUĞRAPTAY                36.0      34.9   30.2   31.1   2.30  F
+    2 AYDİNÇ                   16.0      25.0   24.8   22.3   2.80  
+    9 YİĞİDİM EFE               6.3       9.6   10.9    9.8   6.35  
+    1 GUREGH                   10.1       6.7    6.8    4.5  10.15  
+    5 TEKNİKTAKTİK              7.0       6.3    6.9    9.7  10.10  
+    3 İLKEJDER                  6.9       4.5    4.8    3.1  14.35  
+   10 TÜMERK                    6.4       4.1    4.5    8.0  15.55  
+    8 ŞAHİNBATUR                4.3       3.5    4.1    5.5  17.10  
+    7 ZAZA ENES                 3.1       2.6    3.2    3.7  21.95  
+    4 BOZ FELHAN                2.0       1.5    2.0    1.0  34.75  
+   11 ILGARCAN                  1.8       1.4    1.9    1.3  37.15  
+
+[19:30 tetik]  IZMIR  KOSU 4 (yaris 19:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  4  19:30  1400m  4 ve Yukarı Araplar  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 FIRTINA BEY              24.2      21.6   18.8   20.0   3.70  F
+    1 BASKINSOY                16.6      16.6   15.3   19.5   4.55  
+    7 EDİZBARIŞ                13.0      13.3   12.8   10.6   5.45  
+    4 AHUU ATA                  2.5      11.9   15.3    8.8   4.55  
+    3 RÜZGAR BARIŞ             13.9       9.9    9.3   13.4   7.50  
+    5 AKGOBAK                  11.9       8.8    8.4   13.1   8.25  
+    6 CANASİLİM                 8.0       5.7    5.8    6.9  11.95  
+   10 TURBO KING                4.2       4.5    5.1    2.1  13.70  
+    9 TILISIM                   3.5       4.3    5.0    3.9  13.95  
+    8 ŞAH DRAGON                2.1       3.3    4.2    1.7  16.60  
+
+[20:00 tetik]  IZMIR  KOSU 5 (yaris 20:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  5  20:00  1400m  3 Yaşlı İngilizler  (9 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    4 APOLLO MAXIMUS           27.3      38.8   34.8   40.5   2.00  F
+    7 MUFASA                   15.7      13.9   13.4   19.5   5.20  
+    9 CALL ME FREE             12.1      13.7   14.1   15.0   4.95  
+    2 RÜZGAR LİDER              7.5       7.2    8.1    4.5   8.65  
+    6 COME AND SEE              5.3       6.1    7.3    7.0   9.50  
+    3 WALTZ WITH DREAMS         8.5       5.7    6.0    4.6  11.60  
+    1 ASPENDİP                 14.1       5.7    5.3    2.6  13.20  >>CANLI
+    8 ROSİLDA                   6.1       5.1    5.9    3.7  11.90  
+    5 MORIARTY                  3.2       3.9    5.2    2.7  13.35  
+
+[20:30 tetik]  IZMIR  KOSU 6 (yaris 20:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  6  20:30  2100m  3 ve Yukarı İngilizler  (7 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 CAN EFE                  19.5      23.2   21.3   24.1   3.25  
+    7 SWORD MASTER              8.1      21.3   24.3   15.0   2.85  F
+    6 PRENS LEVENT              8.9      19.2   21.3   22.2   3.25  
+    5 BRAVE CHAMPİON           42.2      17.3   12.8   13.5   5.40  >>CANLI
+    4 KARA BERELİ              12.9      11.7   11.4   16.9   6.10  
+    3 ERBAALI SADİ              4.3       4.3    5.2    5.2  13.30  
+    1 LION OF HONOUR            4.1       3.1    3.6    3.2  19.00  
+
+[21:00 tetik]  IZMIR  KOSU 7 (yaris 21:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  7  21:00  1600m  2 Yaşlı İngilizler  (9 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    3 CLEMSON                  21.0      37.0   35.7    -     1.95  F
+    9 STEVIA                   28.8      21.9   18.8    -     3.70  >>CANLI
+    5 RÜZGARIN ESİNTİSİ         9.0      11.2   12.3    -     5.65  
+    7 SON DU ROİ                7.2       7.3    8.2    -     8.45  
+    4 MAGIC SPEED              10.9       7.0    7.1    -     9.75  >>CANLI
+    1 ALÇITEPE                  9.4       6.3    6.7    -    10.45  
+    6 SENORNO                   5.6       4.0    4.6    -    15.00  
+    8 ICE BEAUTY                5.9       3.7    4.3    -    16.25  
+    2 ARCHER BOY                2.3       1.5    2.1    -    33.20  
+
+[21:30 tetik]  IZMIR  KOSU 8 (yaris 21:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  8  21:30  2000m  3 Yaşlı İngilizler  (12 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 BURNING HEART            17.9      24.0   22.1    -     3.15  F
+    1 BEYLERİNBEYİ             16.8      14.2   12.9    -     5.40  
+    9 YILMAKENAN                7.9      12.7   13.8    -     5.05  
+    4 CHEROKEE                 20.7      12.6   10.7    -     6.50  >>CANLI
+    8 ÇEPNİ                     9.4      12.2   12.6    -     5.50  
+    6 MARY JANE                 7.0      11.0   12.2    -     5.70  
+    7 CALL TO WARRIOR           9.1       4.9    4.8    -    14.50  
+   10 AVENGING                  4.7       3.5    3.9    -    17.65  
+    5 MANNARA                   2.2       1.7    2.3    -    30.70  
+    3 CASSOMEISTER              1.4       1.6    2.3    -    30.25  
+   11 THREE LETTER              2.0       1.0    1.3    -    52.45  
+   12 BOYALIK                   1.0       0.8    1.2    -    59.15  
