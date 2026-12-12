@@ -7306,3 +7306,35 @@ Sınama da bunu doğruladı: iki betik K171 düzenlemesi uygulanmış kopyada ko
 **Ön şart (betiklerin başında yazılı):** `cifte_bot1_olcut.py` taze `altili_olasilik_bot1.csv`
 ister (`altili_bot1_test.py --yenile`); `agirlik_refit.py` taze `ozellikli.csv` ister
 (`ozellik.py`). K110'un "türetilmiş veri elle tazelenir" uyarısı bu iki ölçüm için de geçerli.
+
+---
+
+**K173 — #30 ÖN-KAYDI MÜHÜRLENDİ: "S1-a avantajı kapanış piyasasına karşı da sürüyor mu?"
+Ölçüt ve betik (`kod/kapanis_kiyas.py`) sonuç görülmeden git'e işlendi.** 12 Ara 2026.
+
+## (a) NEREDEN GELDİ
+K142 kuralı S1 sağlanınca yeni bir ön-kayıtlı kol ister; K167 S1'i SAĞLANDI buldu ve (d)'de
+"sistem ham kupon-anı piyasasını yeniyor, ödeyen piyasayı değil" hipotezini yazdı. #30 bu
+hipotezi sınar.
+
+## (b) KULLANICI KARARLARI (her biri seçenekli soruldu, Claude'un önerisiyle)
+1. **Sıra:** önce MEKANİZMA (kapanış cetveline karşı ayak isabeti), avantaj sürerse PARA ayrı
+   ön-kayıtla. Gerekçe: avantaj kapanışa karşı kaybolursa para testi gereksiz; doğrudan para
+   testi K140-EK'in güç duvarına çarpar.
+2. **Veri:** geçmiş birincil (kirlilik beyanlı) + ileri teyit (≥200 Altılı, ~3 ay). Kalıp: #11/K152.
+3. **Havuz:** 4 aktif tür — geçmiş ve ileri aşama AYNI havuzu ölçsün diye. S1-a'da dördü de
+   kupon-anı cetveline karşı tek başına pozitifti (etki havuzda mevcut).
+
+## (c) ÖLÇÜT
+Tam metin BEKLEYENLER #30'da (bu kararla birlikte mühürlendi). Özet: kapanış farkı GA alt ucu
+> 0 → SÜRÜYOR; ≤ 0 ve daralma GA alt ucu > 0 → KAYBOLDU; aksi BELİRSİZ. Kapsam kapısı %80.
+
+## (d) MÜHÜRDEN ÖNCEKİ SINAMA (`--sinama`, kapanış ölçüsü HESAPLANMADAN)
+- Kapsam %85,7 (6.000 ayak, 280 olay) → kapı geçiliyor.
+- ANI cetveli `pist_analiz.kamu_kiyas` ile aynı 5.951 satırı buluyor; isabet %61,805 vs %61,771.
+  Fark 8 satır, **sekizinde de** n. ve n+1. atın kamu olasılığı eşit → fark yalnız önceden
+  yazılmış eşitlik kuralından (kod hatası değil).
+
+## (e) KİRLİLİK
+Ölçütü yazan taraf S1-b'yi ve K167-c'yi gördü; beklenti KAYBOLDU olarak önceden yazıldı.
+İleri aşama bu kirliliği taşımaz — hükmün asıl güvencesi odur.

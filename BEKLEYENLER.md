@@ -1185,14 +1185,50 @@ varsayılmaz**.
 
 ---
 
-### 30. S1-a'NIN YENİ ÖN-KAYITLI KOLU — tasarlanacak (K167'nin zorunlu çıktısı)
-**Eklendi:** 2026-12-12 · **TETİK: KULLANICI** — tasarım kullanıcıyla birlikte yapılacak
-· **İlgili:** K112, K142, K167
+### 30. KAPANIŞ KIYASI — S1-a avantajı kapanış piyasasına karşı da sürüyor mu? · **ÖN-KAYIT MÜHÜRLENDİ (K173)** · tetik: geçmiş aşama HEMEN, ileri aşama SAYISAL (≥200 Altılı)
+**Eklendi:** 2026-12-12 · **İlgili:** K112, K142, K167, K173 · **Betik:** `kod/kapanis_kiyas.py`
 
-K142 kuralı S1 sağlanınca "yeni bir ön-kayıtlı kol kurulur" diyor. K167'nin sorusu: kupon-anı
-kamu cetveline karşı ölçülen isabet avantajı (+3,6 puan) **kapanış piyasasına karşı** da sürüyor
-mu ve **paraya** dönüyor mu? Ölçüt, veri görülmeden yazılmalı (K33/K52). Kol kurulana kadar
-K167'nin (d) yorumu yalnız hipotezdir.
+**Tasarım kararları (kullanıcı, 12 Ara 2026):** (1) sıra: önce MEKANİZMA, avantaj sürerse PARA
+ayrı ön-kayıtla; (2) veri: geçmiş birincil + ileri teyit; (3) havuz: 4 aktif tür.
+
+> ## ⚖️ ÖN-KAYITLI ÖLÇÜT — sonuç görülmeden yazıldı ve git'e mühürlendi (12 Ara 2026)
+>
+> **BİRİM:** kupon ayağı. **HAVUZ (sabit):** acgozlu900, acgozlu900_15, bot1_900, acgozlu_v2.
+>
+> **ÜÇ CETVEL, aynı ayakta sistemin yazdığı at sayısı n kadar:**
+> - BİZ = sistemin seçimi
+> - ANI = kupon-anı kamu olasılığının ilk n'i (`altili_kupon_ani.csv`, config'in dk grubu)
+> - KAPANIŞ = kapanış oranı (`defter.csv` `ganyan_kapanis`) en düşük n (de-vig orantılı →
+>   olasılık sırası = oran sırası)
+> - Eşitlikte küçük `no` önce. Kazanan üç cetvelde aynı: `kazanan` seçimde mi (eküri YOK).
+>
+> **ÖLÇÜ:** kapanış farkı = BİZ − KAPANIŞ isabeti (puan) **[BİRİNCİL]** · kupon-anı farkı =
+> BİZ − ANI · daralma = kupon-anı farkı − kapanış farkı.
+>
+> **İSTATİSTİK:** olay (tarih, pist, seq) bootstrap, 10.000 tekrar, tohum 20261212, %95 çift
+> yanlı; daralma her örnekte iki farkla birlikte hesaplanır.
+>
+> **HÜKÜM:**
+> - **SÜRÜYOR:** kapanış farkı GA alt ucu > 0 → K167-d çürür; PARA sorusu ayrı ön-kayıtla açılır.
+> - **KAYBOLDU:** kapanış farkı GA alt ucu ≤ 0 **ve** daralma GA alt ucu > 0 → K167-d doğrulanır;
+>   para sorusu açılmaz, kol kapanır.
+> - **BELİRSİZ:** diğerleri → hüküm yok, ileri veri beklenir.
+>
+> **KAPI:** ölçülebilir ayak / tüm ayak ≥ %80, değilse GEÇERSİZ. Ölçülebilir = ANI ve KAPANIŞ
+> cetveli kurulabildi. *(Beyan: kapsamın ~%86 olduğu mühürden önce görüldü.)*
+>
+> **AŞAMALAR:** (1) GEÇMİŞ 2026-07-20..2026-12-12 — birincil hüküm, mühürden hemen sonra.
+> (2) İLERİ 2026-12-13'ten — aynı ölçüt, **≥200 Altılı** dolunca (betik öncesinde reddeder).
+> Aynı yöndeyseler hüküm kesinleşir; ayrışırlarsa İLERİ kazanır.
+>
+> **BETİMLEME (hüküm üretmez):** bot1/bot2 aile kırılımı; yarış-anı (defter `kamu`, ~5 dk) farkı.
+>
+> **KİRLİLİK BEYANI:** ölçütü yazan taraf (Claude) S1-b'yi (yarış-anı top-pick: sistem = kamu
+> = %32,6) ve K167-c ayak dökümünü (bot1 1. ayakta fark yok) gördü. **Önceden yazılan beklenti:
+> KAYBOLDU.** Bu yüzden SÜRÜYOR dalı tek koşula bağlandı — kasten kolay.
+>
+> **KARAR SINIRI:** SÜRÜYOR çıksa BİLE bu "canlı para" demek değildir (K98, K140-EK); yalnız
+> para sorusunun ön-kaydını açar.
 
 ### 31. ✅ YAPILDI (2026-12-12, K172) — tarih hatası düzeltildi, dört ölçüm betiği `kod/`'a eklendi
 **Sonuç:** `agirlik_refit.py` satır 80'e `format="%d/%m/%Y"` eklendi (AST: yalnız `hazirla`
