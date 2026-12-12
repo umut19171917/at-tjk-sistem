@@ -7087,3 +7087,190 @@ kurma tekrar başladığında model güncel veriyle çalışıyor, boşluk yok.
 Kullanıcı: *"ikisini de aç"* (Bekçi + Veri Commit ne yaptığı sorulup anlaşıldıktan sonra).
 Üç görev de artık **Ready** — K166 öncesi haline tam döndü. Durdurma kararı (K166) kapandı
 sayılır; sistem normal otomatik akışında.
+
+---
+
+## 2026-12-12 — K167-K170: Eşiği dolmuş dört ölçüm koşuldu (S1 · #6 · #27 · #18)
+
+**KAYIT NOTU.** 25 Eylül'ün mühürlü ölçümleri (`s1_olcum.py`, `agirlik_refit.py`) ve tetiği
+dolmuş iki ön-kayıtlı kol (#27 sabit-3: ≥50 kupon; #18 ÇİFTE: ≥1.000 yeni fırsat) hiç
+KARARLAR'a girmemişti. 12 Ara 2026'da kullanıcı isteğiyle koşuldu. **Yöntem:** canlı klasöre
+dokunmamak için klasörün tam kopyası (.venv/.git hariç, 11.530 dosya, ad+boyut birebir)
+geçici bir alanda çalıştırıldı; önce/sonra parmak izi alındı — klasörde yalnız TJK Takip'in
+kendi 22:31 geçişinin yazdığı 4 dosya değişti. **Hiçbir kod, config, veri veya canlı akış
+değişmedi.** #27 ve #18'in mühürlü betiği yoktu; ölçütleri BEKLEYENLER'deki ön-kayıtlı
+metinden harfiyen koda döküldü (betikler geçici alandaydı, KALICI DEĞİL — bkz. BEKLEYENLER #31).
+
+---
+
+**K167 — S1 (25 EYLÜL KARARI) SAĞLANDI: S1-a geçti, S1-b geçmedi. Mühürlü kural "GÜNLÜK
+DEVAM + yeni ön-kayıtlı kol" der. Fark gerçek ama büyük olasılıkla HAM kupon-anı piyasasını
+yeniyor, ödeyen piyasayı değil.** 12 Ara 2026.
+
+## (a) MÜHÜRLÜ KODUN ÇIKTISI (`kod/s1_olcum.py`, değiştirilmeden, tohum 20260925)
+
+| ölçü | kapsam | delta | %95 GA | hüküm |
+|---|---|---|---|---|
+| S1-a kupon ayağı, biz − kamu (aynı ayak, aynı genişlik), aktif config HAVUZ | 8.471 ayak · 280 olay | **+3,612 puan** | **[+2,563 , +4,689]** | **GEÇTİ** |
+| S1-b koşu, sistem top-pick − kamu top-pick (`defter.csv`) | 1.428 koşu | −0,070 | [−1,120 , +0,980] | geçmedi |
+
+S1-b ayrıntı: sistem %32,6 · kamu %32,6 · yalnız sistem 29 · yalnız kamu 30 · McNemar p=1,00.
+**Mühürlü hüküm: S1 = SAĞLANDI.** K154 gereği kupon akışı zaten sürüyordu; S1'in artık
+belirlediği şey *"araştırma deneyi mi, hobi akışı mı"* (K154-c) → **araştırma kolu açık kalır.**
+
+## (b) KONTROLLER — SONUÇ GÖRÜLDÜKTEN SONRA yapıldı (post-hoc olduğu açıkça beyan edilir)
+
+| kontrol | delta | %95 GA | sonuç |
+|---|---|---|---|
+| eküri asimetrisi (K162: `tuttu` eküriyle genişliyor, `kamu_kiyas` genişlemiyor) | — | — | **etkisi SIFIR**: eküri sayesinde tutan ayak sayısı 0 |
+| 7 Eyl'deki aktif set (mühür anı: acgozlu900, _15, bot1_900, v2, orta, orta_15, bot1_1800) | +2,36 | [+1,37 , +3,34] | yine geçiyor |
+| yalnız ≤25 Eyl verisi, bugünkü set | +2,79 | [+1,51 , +4,13] | yine geçiyor |
+| ≤25 Eyl + 7 Eyl seti (ölçütün en harfî okunuşu) | +1,42 | [+0,26 , +2,57] | yine geçiyor |
+
+**Mühür kayması (kayda geçiyor):** kod config listesini çalışma anında `aktif_konfig()`'ten
+okuyor; 7 Eyl'den sonra sabit-3 kolları girdi, üç config emekli oldu (K160/K161). Yukarıdaki
+satırlar hükmün bu kaymaya duyarsız olduğunu gösteriyor.
+
+## (c) FARK NEREDEN GELİYOR — ayak bazında (VERİ)
+
+| ayak | ort. dk kala | bot1 ailesi delta [GA] | bot2 ailesi delta [GA] |
+|---|---|---|---|
+| 1 | 22-27 | **−1,23 [−7,40 , +4,79]** | +1,69 [+0,30 , +3,15] |
+| 2 | 53-58 | +8,62 [+2,24 , +14,95] | +2,58 [+1,05 , +4,12] |
+| 3 | 84-90 | +11,74 [+5,94 , +17,40] | +2,18 [+0,62 , +3,86] |
+| 4 | 114-120 | +8,87 [+1,96 , +15,76] | +1,50 [+0,28 , +2,84] |
+| 5 | 145-150 | +4,18 [−2,45 , +10,54] | +1,80 [+0,30 , +3,43] |
+| 6 | 174-180 | +13,20 [+6,55 , +19,81] | +2,29 [+0,79 , +4,01] |
+
+Config bazında (tümü): bot1_sabit3 +8,75 · bot1_900 +6,95 · bot2_sabit3 +3,55 ·
+bot2_sabit3_15 +3,02 · acgozlu900 +1,76 · acgozlu900_15 +1,51 · acgozlu_v2 +1,24 —
+yedisinin de GA'sı sıfırın üstünde. Emekliler (orta, dar, genis…) sıfırı içeriyor.
+
+## (d) YORUM — HİPOTEZ (Claude), henüz ölçülmedi
+
+S1-a'nın kıyas cetveli **kupon anındaki** kamu olasılığıdır; K112 bunun ham olduğunu ölçmüştü
+(6. ayakta kupon-anı favorisi kapanışta %40 aynı). Üç gözlem birlikte "sistem olgunlaşmamış
+piyasayı yeniyor, ödeyen piyasayı değil" yorumunu destekliyor: (1) bot1 ailesinde fark en
+yakın ayakta (kupona 27 dk) **yok**, uzak ayaklarda büyük; (2) S1-b — yarışa 5 dk kala olgun
+piyasaya karşı — **tam eşit** (%32,6 / %32,6); (3) para sicili kesinti duvarının altında
+(1.942 kupon, ROI −%77,5). Altılı ödemesi kapanış havuzundan yapıldığı için kupon-anı
+cetveline karşı isabet avantajı tanım gereği tahsil edilebilir bir kenar değildir.
+**Bu yorum ölçüt DEĞİL**; mühürlü hükmü değiştirmez. Kuralın istediği yeni ön-kayıtlı kol bu
+hipotezi sınamalıdır (BEKLEYENLER #30).
+
+## (e) BU KARARI NE ÇÜRÜTÜR
+
+Yeni kolun ön-kayıtlı ölçütü S1-a'daki isabet avantajının **kapanış piyasasına karşı** da
+sürdüğünü veya **paraya döndüğünü** gösterirse yorum (d) yanlıştır.
+
+---
+
+**K168 — #6 (AĞIRLIK PENCERESİ) KAPANDI: canlı pencere AYNEN kalır. Mühürlü kodda TARİH
+OKUMA HATASI bulundu; tek satır düzeltilerek tekrarlandı, hüküm değişmedi.** 12 Ara 2026.
+
+## (a) HATA
+`kod/agirlik_refit.py` satır 80: `pd.to_datetime(d["tarih"], errors="coerce")` — biçim
+verilmemiş. `ozellikli.csv`'de tarih GG/AA/YYYY; pandas ilk değerden (01/01/2021) ay-önce
+biçim çıkarıyor → **satırların %61,3'ü NaT olup düşüyor, 45.650 satırın tarihi gün↔ay
+yer değiştiriyor.** Sınav kümesi 1.212 yerine 516 koşu görüyordu. Canlı sistem ETKİLENMİYOR:
+`model.py`, `gunluk.py`, `ozellik.py` `format="%d/%m/%Y"` kullanıyor. Biçimsiz okuyan diğer
+yerler (`nli_backtest.py`, `defter.py`, `kupon_ani_geri_kur.py`, `hazirla.py`) ISO/zaman damgası
+okuyor — tarandı, sorun yok. 7 Eyl'deki "kör duman testi" yalnız çıkış kodunu okuduğu için
+hatayı yakalayamazdı. **Dosya düzeltilMEDİ** (kullanıcı talimatı: koda dokunma) — BEKLEYENLER #31.
+
+## (b) VERİ TAZELİĞİ
+`ozellikli.csv` 19 Ağu'dan beri bayattı (K110). Ölçüt "sınav = 2026-07-01 .. çalıştırma günü"
+dediği için kopyada `ozellik.py` ile güncel `katilim.csv`'den yeniden üretildi (2021-01-01 ..
+2026-12-11).
+
+## (c) SONUÇ
+
+| koşum | sınav koşu | A harman | B−A ΔLL/koşu [%97,5 GA] | C−A ΔLL/koşu [%97,5 GA] | hüküm |
+|---|---|---|---|---|---|
+| mühürlü kod (hatalı) | 516 | 956 | −0,00049 [−0,00303 , +0,00219] | −0,00333 [−0,01046 , +0,00421] | geçmedi |
+| **tek satır düzeltilmiş** | **1.206** | **2.525** | **−0,00020 [−0,00182 , +0,00139]** | **−0,00304 [−0,00837 , +0,00213]** | **geçmedi** |
+
+Düzeltilmiş koşumun A harman kümesi 2.525 koşu — K96'nın aynı ölçümündeki 2.513 ile tutarlı
+(düzeltmenin doğru veriyi getirdiğinin sağlaması). Katsayılar (düzeltilmiş): A α=+0,237 γ=+0,937 ·
+B α=+0,216 γ=+0,981 · C α=+0,168 γ=+1,077. **Hiçbir kol eşiği geçmedi → canlı pencere aynen
+kalır, #6 KAPANIR.** Önceden yazılan beklenti ("DEĞİŞMEYECEK") doğrulandı.
+
+---
+
+**K169 — #27 SABİT-3 KOLU: ÖN-KAYITLI ÖLÇÜT ÜÇ ÇİFTTE DE DÜŞTÜ → KOL KAPANIR.** 12 Ara 2026.
+
+Ölçüt (BEKLEYENLER #27, 9 Eyl): eşleşmiş olaylarda (a) 6/6 sayısı eşleniğinden YÜKSEK **ve**
+(b) eşli ROI farkının %95 GA'sı tamamen sıfırın üstünde. Olay-bootstrap 10.000 tekrar, tohum
+20260909. Bedel = Π(nat) × pist birim fiyatı (`rapor_ortak.birim_fiyat`), ödül = resmî temettü
+(`pist_analiz.yukle`); temettüsü eksik 6/6 yok.
+
+| çift (eşleşmiş olay) | 6/6 | ROI | ROI farkı [%95 GA] | (a) | (b) | hüküm |
+|---|---|---|---|---|---|---|
+| bot1_sabit3 ↔ bot1_900 (141) | 9 / 9 | −%56,6 / −%81,6 | +25,0 [−17,1 , +90,7] | ✗ | ✗ | **DÜŞTÜ** |
+| bot2_sabit3 ↔ acgozlu900 (141) | **0** / 5 | −%100 / −%84,5 | −15,5 [−39,3 , −1,0] | ✗ | ✗ | **DÜŞTÜ** |
+| bot2_sabit3_15 ↔ acgozlu900_15 (138) | 1 / 7 | −%97,0 / −%79,9 | −17,1 [−44,6 , +1,4] | ✗ | ✗ | **DÜŞTÜ** |
+
+**Dayanıklılık (tanı):** bot1_sabit3'ün +25 puanı tek bilete dayanıyor (10 Eyl İZMİR 2.,
+35.051 ₺) — çıkarılınca fark **−2,3**. bot2_sabit3 eşleniğinden **anlamlı biçimde kötü** (GA
+tamamen sıfırın altında). K164-EK3'ün simülasyon uyarısı canlı sicilde de doğrulandı.
+
+**Ölçütün dediği:** "DÜŞER ve kol KAPANIR." **Uygulama (config'leri `aktif: False` yapmak)
+BU KARARDA YAPILMADI** — kod değişikliğidir, ayrı kullanıcı onayı gerekir (BEKLEYENLER #27).
+
+---
+
+**K170 — #18 ÇİFTE'de bot1 DESENİ: ÖN-KAYITLI ÖLÇÜT DÜŞTÜ → KOL KAPANIR.** 12 Ara 2026.
+
+Ölçüt (BEKLEYENLER #18, K127): bot1 − kamu favorisi ROI farkı; (a) %95 GA tamamen sıfırın
+üstünde **ve** (b) en büyük üç ödeme çıkarılınca fark pozitif. Olay-bootstrap 10.000, tohum
+20260827. Fırsat/olay üretimi `cifte_h1`/`cifte_h2` fonksiyonlarıyla, değiştirilmeden.
+
+`altili_olasilik_bot1.csv` 19 Ağu'dan beri bayattı → kopyada `altili_bot1_test.py --yenile`
+ile yeniden üretildi; kendi doğrulaması: 235.006 ortak satırda bot2 farkı en fazla 2,1e-13 →
+**AYNI** (yeniden üretim doğru). K127 sınırı: 27 Ağu'nun son race_kod'u 227029.
+
+| küme | olay | bot1 ROI | kamu ROI | fark [%95 GA] | ilk 3 ödeme hariç | hüküm |
+|---|---|---|---|---|---|---|
+| **yalnız YENİ (27 Ağu sonrası, temiz sınama)** | **1.090** | −%31,2 | −%17,4 | **−13,77 [−41,46 , +13,71]** | −6,81 | **DÜŞTÜ** |
+| tüm 2026 (K127 gözlemi dahil) | 3.275 | −%18,9 | −%21,6 | +2,75 [−13,75 , +19,41] | −4,29 | DÜŞTÜ |
+
+Eski küme bu koşumda 2.185 olay (K127 raporunda 2.155 — olasılık dosyası tazelendiği için
+kapsam biraz genişledi). Yeni dönemde desen **ters döndü**: K127'nin +16 puanı post-hoc bir
+gözlemdi ve tekrarlamadı. **ÇİFTE'deki bot1 kolu kapanır.**
+
+---
+
+**K171 — K169'UN UYGULAMASI: ÜÇ SABİT-3 TURU EMEKLİ (`bot1_sabit3`, `bot2_sabit3`,
+`bot2_sabit3_15`). Aktif tür sayısı 7 → 4. Kupon kuran kod DEĞİŞMEDİ — kanıtlandı.** 12 Ara 2026.
+
+Kullanıcı onayı: K169 sonrası sunulan seçeneklerden "üç sabit-3 kolunu emekli et + git'e kaydet".
+
+## (a) NE DEĞİŞTİ
+- `kod/altili_canli.py` · `KONFIG`: üç satırda `"aktif": True` → `False` + gerekçe yorumu.
+  Satırlar SİLİNMEDİ (K100 kuralı). Aktif: acgozlu900, acgozlu900_15, bot1_900, acgozlu_v2.
+- `kod/altili_emekli_rapor.py` · `EMEKLI_NOT`: üç türe durdurma tarihi (12.12.2026) + gerekçe.
+- README.md ve SISTEM.md config tabloları; BEKLEYENLER #27 kapanış damgası.
+
+## (b) ÇALIŞAN SİSTEME ZARAR GELMEDİĞİ — kanıt
+1. Değişiklik önce klasörün KOPYASINDA yapıldı ve sınandı; gerçek dosyalar sınanan kopyayla
+   bayt bayt aynı (`cmp`). Yazım atomik (`.tmp` → `os.replace`); o sırada günün koşuları
+   bitmişti (son geçiş 22:31, "gun tamam").
+2. AST kıyası (`altili_canli.py`, önce/sonra): 48 modül düzeyi bloğun yalnız `KONFIG` değişti —
+   `kupon_hazirla`, `kupon_zamani_kur`, `sonucla_altili` ve tüm dağıtıcılar AYNI.
+3. `py_compile` temiz; `aktif_konfig()` = 4 tür, `emekli_konfig()` = 10 tür.
+4. Kopyada iki sayfa üretildi, ikisi de çökmeden: `altili.html` (EMEKLİLER satırı 10 tür, 949
+   kupon) ve `altili_emekli.html` (üç yeni tür, tarih + gerekçeyle). GENEL TOPLAM bedeli
+   1.783.538,75 ₺ = eski 1.776.435,00 + bugünkü İSTANBUL 2. Altılı 7.103,75 → hiçbir kupon
+   toplamdan düşmedi.
+
+## (c) BEDELİ ve YAN ETKİLERİ
+- Sabit-3 sicili DONDU: 141 / 141 / 138 kupon, net −72.493 / −128.183 / −120.743 ₺.
+- `s1_olcum.py` ve `pist_analiz.py` havuzu `aktif_konfig()`'ten okur → bundan sonraki koşumlarda
+  havuz 4 türe iner. K167'nin rakamları 7 türlü havuzla alınmıştı (karşılaştırırken dikkat).
+- Günlük kâğıt harcama ~2.700-5.500 ₺ azalır (BEKLEYENLER #27 maliyet notu).
+- `bekci.py` config kapsama alarmı da artık 4 türü denetler.
+
+## (d) BU KARARI NE ÇÜRÜTÜR
+Emeklilik bir ölçüt sonucunun uygulamasıdır, yeni bir iddia değildir. Sabit genişliğin işe
+yaradığına dair YENİ bir mekanizma iddiası ve YENİ veri gelirse kol yeniden açılabilir
+(K33/K52); "bir daha bakalım" gerekçe değildir.

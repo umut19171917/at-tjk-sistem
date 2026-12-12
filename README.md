@@ -31,7 +31,7 @@ Kupon **tek anda** kurulur: 30 dk grubu 1. ayağa 30 dk kala, 15 dk grubu 15 dk 
 (`altili_canli.kupon_zamani_kur`). Telegram'a kurulum + sonuç bildirimi gider;
 sayfa: `raporlar/altili.html` (`altili_goster.bat`).
 
-**7 aktif + 7 emekli config** (9 Eyl 2026, K161). Emekliler kupon KURMAZ, geçmiş sicilleri
+**4 aktif + 10 emekli config** (12 Ara 2026, K171; önce 9 Eyl K161). Emekliler kupon KURMAZ, geçmiş sicilleri
 silinmez: ayrı arşiv sayfası `raporlar/altili_emekli.html` (ana sayfadan bağlantılı, genel
 toplama dahil).
 
@@ -41,9 +41,7 @@ toplama dahil).
 | `acgozlu900_15` | 900 | açgözlü | bot2 | **15** | aktif — zamanlama kolu, geniş bütçe |
 | `acgozlu_v2` | 900 | **kalibre** (λ=0,65 uzak ayak) | bot2 | 30 | aktif — K92 deneyi |
 | **`bot1_900`** | 900 | açgözlü | **bot1** | 30 | aktif — portföyün tek gerçek çeşitlendiricisi |
-| `bot1_sabit3` | 729 (3×6) | **eşit** | **bot1** | 30 | aktif — sabit-3 kolu (K160), 10.09.2026'dan |
-| `bot2_sabit3` | 729 (3×6) | **eşit** | bot2 | 30 | aktif — sabit-3 kolu (K160) |
-| `bot2_sabit3_15` | 729 (3×6) | **eşit** | bot2 | **15** | aktif — sabit-3 + zamanlama (K160) |
+| `bot1_sabit3` · `bot2_sabit3` · `bot2_sabit3_15` | 729 (3×6) | **eşit** | bot1/bot2/bot2 | 30/30/15 | **EMEKLİ** (12.12.2026, K171 — #27 ölçütü düştü, K169) |
 | `dar` · `genis` · `genis900` · `ayrisma900` | 24/288/900/900 | — | bot2 | 30 | **EMEKLİ** (10.08.2026, K100) |
 | `orta` · `orta_15` · `bot1_1800` | 96/96/1800 | kapsam/açgözlü | bot2/bot1 | 30/15/30 | **EMEKLİ** (09.09.2026, K161) |
 

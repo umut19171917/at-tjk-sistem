@@ -220,7 +220,13 @@ dayanıyor. Birim 1,25 olsaydı kesinti %40,7 çıkar ve **kol kapanırdı.** Da
 **TJK'nın resmî tarifesinden okunmuş değil.** K86 resmî tarifeyi bulamamıştı; ÇİFTE için
 tekrar aranmalı. Resmî değer 1,00 değilse **bu kol derhal kapanır.**
 
-### 18. ÇİFTE'de bot1 deseni — POST-HOC, ön-kayıtlı ölçütle sınanacak (K127)
+### 18. ❌ DÜŞTÜ ve KAPANDI (2026-12-12, K170) — ÇİFTE'de bot1 deseni TEKRARLAMADI
+**Sonuç:** 1.090 YENİ fırsatta (27 Ağu sonrası) bot1 −%31,2 · kamu favorisi −%17,4 · fark
+**−13,77 puan, %95 GA [−41,46 , +13,71]**; ilk 3 ödeme hariç −6,81. İki koşul da tutmadı → kol
+kapanır. Tüm 2026 (3.275 olay) birlikte de düştü (+2,75 [−13,75 , +19,41]; ilk 3 hariç −4,29).
+Ayrıntı: KARARLAR K170. Aşağıdaki özgün madde kayıt için durur.
+
+### 18-özgün. ÇİFTE'de bot1 deseni — POST-HOC, ön-kayıtlı ölçütle sınanacak (K127)
 **Eklendi:** 2026-08-27 (K127) · **TETİK: SAYISAL** — ≥1.000 yeni ÇİFTE fırsatı
 
 **Gözlenen (2.155 olay, 2026):** K127'nin ön-kayıtında **"yalnız bağlam"** diye işaretlenen
@@ -715,7 +721,14 @@ yazmadıysak) devreye girer; yönü sonucu **daha kötü** gösterir, asla yanl�
 −EV" bulgusunu bozmaz. Bu yüzden ertelendi. **Not:** kâğıt sonucu birebir TJK muhasebesi sanılmamalı.
 Yapılırsa: `sonucla_altili`'de çıkan-seçim tespiti + o ayağın posta-favorisini kazanan yerine koyma.
 
-### 6. Model AĞIRLIKLARINI genişletilmiş pencereyle yeniden fit etme (walk-forward'ı ileri kaydır)
+### 6. ✅ ÖLÇÜLDÜ ve KAPANDI (2026-12-12, K168) — canlı pencere AYNEN kalır
+**Sonuç:** `agirlik_refit.py` (mühürlü) koşuldu; kodda **tarih okuma hatası** bulundu
+(satırların %61'i düşüyordu — BEKLEYENLER #31). Tek satır düzeltilmiş kopyayla 1.206 sınav
+koşusunda: B−A −0,00020 [−0,00182 , +0,00139] · C−A −0,00304 [−0,00837 , +0,00213]
+(%97,5 GA, Bonferroni). Hiçbir kol geçmedi → pencere değişmez. Hatalı koşum da aynı hükmü
+verdi. Ayrıntı: KARARLAR K168.
+
+### 6-özgün. Model AĞIRLIKLARINI genişletilmiş pencereyle yeniden fit etme (walk-forward'ı ileri kaydır)
 
 **ERKEN CEVAP (K96, 7 Ağu 2026): yeniden fit GEREKSİZ görünüyor.** Yürüyen-ileri test — ağırlıklar 2025'te yeniden fit edilip 2026'da (2.513 koşu) mevcutlarla kıyaslandı: yeni α=0,200 γ=0,960 (bot1 payı %17) vs mevcut 0,208/0,950 (%18); 2026 log-olabilirlik farkı +0,00014, **%95 GA sıfırı içeriyor**. Ağırlıklar yıllar arası kararlı. Madde KAPATILMADI (tetik tarih bazlı, 25 Eyl) ama sürpriz beklenmiyor; o gün aynı ölçüm tekrarlanıp K96'daki sayılarla kıyaslanmalı, sıfırdan hesaplanmamalı.
 **Eklendi:** 2026-07-25 · **İlgili:** K38, K48 · **TETİK:** mevcut sınav dönemi kapanınca (K42/K48
@@ -1031,7 +1044,14 @@ kesintisinin egzotik bantta olması muhtemel."* Yani en olası sonuç dördünü
 
 ---
 
-### 27. SABİT-3 KOLU — canlıya alındı (9 Eyl 2026, K160) · **ÖN-KAYITLI ÖLÇÜT, tetik SAYISAL**
+### 27. ❌ DÜŞTÜ ve KAPANDI (2026-12-12, K169 · uygulama K171) — SABİT-3 ÖLÇÜTÜ ÜÇ ÇİFTTE DE TUTMADI · üç config EMEKLİ
+**Sonuç (eşleşmiş olaylar):** bot1_sabit3↔bot1_900 6/6 9/9, ROI farkı +25,0 [−17,1 , +90,7]
+(tek bilet çıkınca −2,3) · bot2_sabit3↔acgozlu900 6/6 **0/5**, −15,5 [−39,3 , −1,0] ·
+bot2_sabit3_15↔acgozlu900_15 6/6 1/7, −17,1 [−44,6 , +1,4]. Ölçüt "DÜŞER ve kol KAPANIR" diyor.
+**Uygulandı (K171, kullanıcı onayıyla):** üç config `aktif: False` (silinmedi, K100). Ayrıntı:
+KARARLAR K169 + K171.
+
+### 27-özgün. SABİT-3 KOLU — canlıya alındı (9 Eyl 2026, K160) · **ÖN-KAYITLI ÖLÇÜT, tetik SAYISAL**
 **Eklendi:** 2026-09-09 · **TETİK: SAYISAL** — config başına ≥50 tamamlanmış kupon (~6 hafta)
 · **İlgili:** K88, K156, K159, K160
 
@@ -1165,9 +1185,36 @@ varsayılmaz**.
 
 ---
 
+### 30. S1-a'NIN YENİ ÖN-KAYITLI KOLU — tasarlanacak (K167'nin zorunlu çıktısı)
+**Eklendi:** 2026-12-12 · **TETİK: KULLANICI** — tasarım kullanıcıyla birlikte yapılacak
+· **İlgili:** K112, K142, K167
+
+K142 kuralı S1 sağlanınca "yeni bir ön-kayıtlı kol kurulur" diyor. K167'nin sorusu: kupon-anı
+kamu cetveline karşı ölçülen isabet avantajı (+3,6 puan) **kapanış piyasasına karşı** da sürüyor
+mu ve **paraya** dönüyor mu? Ölçüt, veri görülmeden yazılmalı (K33/K52). Kol kurulana kadar
+K167'nin (d) yorumu yalnız hipotezdir.
+
+### 31. Geçici ölçüm betikleri + `agirlik_refit.py` tarih hatası — karar bekliyor
+**Eklendi:** 2026-12-12 · **TETİK: KULLANICI** · **İlgili:** K150, K167-K170
+
+(1) `agirlik_refit.py` satır 80'de `format="%d/%m/%Y"` eksik (K168-a). Düzeltilmedi — kullanıcı
+koda dokunulmamasını istedi. Canlı akışı etkilemiyor; yalnız bu ölçüm betiğini.
+(2) K167 kontrolleri, K169 (#27) ve K170 (#18) betikleri geçici bir alanda koştu, klasörde
+YOK → yeniden üretilebilirlik (K150) için `kod/` altına eklenmesi önerilir. Parametreler ve
+tohumlar KARARLAR'da yazılı.
+
 ## ZAMANLI — takvime bağlı
 
-### 4. Paper test karar noktası — 25 Eylül 2026 · **ÖLÇÜT YAZILDI (K142)** · **KOD MÜHÜRLENDİ (7 Eyl)** · **S3 DALI KULLANICI MUAFİYETİYLE GEÇERSİZ (K154)**
+### 4. Paper test karar noktası — 25 Eylül 2026 · **ÖLÇÜT YAZILDI (K142)** · **KOD MÜHÜRLENDİ (7 Eyl)** · **S3 DALI KULLANICI MUAFİYETİYLE GEÇERSİZ (K154)** · **ÖLÇÜLDÜ 12 Ara 2026 (K167): S1 SAĞLANDI**
+
+> ## 🟢 K167 (12 Ara 2026) — S1 SAĞLANDI (gecikmeli koşum; 25 Eylül'de koşulmamıştı)
+>
+> `s1_olcum.py` değiştirilmeden: **S1-a GEÇTİ** (+3,61 puan, %95 GA [+2,56 , +4,69], 280 olay) ·
+> S1-b geçmedi (−0,07 [−1,12 , +0,98], 1.428 koşu; sistem ve kamu ikisi de %32,6).
+> Hüküm 7 Eyl config setinde ve ≤25 Eyl verisinde de korunuyor. Kural: **GÜNLÜK DEVAM + yeni
+> ön-kayıtlı kol** → araştırma kolu açık (K154-c). Ayak bazında fark, bot1'de en yakın ayakta
+> yok, uzak ayaklarda büyük → HİPOTEZ: sistem ham kupon-anı piyasasını yeniyor, ödeyen
+> piyasayı değil. Yeni kol bunu sınamalı → **#30**. Ayrıntı: KARARLAR K167.
 
 > ## 🔴 K154 (7 Eyl 2026) — KUPON SİMÜLASYONU HİÇBİR KOŞULDA DURMAZ
 >

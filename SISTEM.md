@@ -119,7 +119,7 @@ Dört dağıtıcı (`kod/altili_backtest.py` — tek kaynak, canlı ve backtest 
 > Sonuçlama tarafında `kazananlar_kumesi` de kazanan kümesini eküri grubuyla genişletir.
 > Tek noktada uygulanır → tüm config'ler ve eşlenikleri **simetrik** kalır.
 
-### Aktif config'ler (K100 + K105 + K160 + K161)
+### Aktif config'ler (K100 + K105 + K160 + K161 + K171)
 
 | config | kapsam | kombo | dağıtım | puan | aile | **dk** | durum |
 |---|---|---|---|---|---|---|---|
@@ -127,9 +127,9 @@ Dört dağıtıcı (`kod/altili_backtest.py` — tek kaynak, canlı ve backtest 
 | `acgozlu900_15` | 0,95 | 900 | acgozlu | bot2 | zaman | **15** | aktif |
 | `bot1_900` | 0,95 | 900 | acgozlu | **bot1** | temel | 30 | aktif |
 | `acgozlu_v2` | 0,95 | 900 | **kalibre** | bot2 | kalibre | 30 | aktif |
-| `bot1_sabit3` | — | 729 | **esit** (k=3) | **bot1** | temel | 30 | aktif (K160) |
-| `bot2_sabit3` | — | 729 | **esit** (k=3) | bot2 | kamu | 30 | aktif (K160) |
-| `bot2_sabit3_15` | — | 729 | **esit** (k=3) | bot2 | zaman | **15** | aktif (K160) |
+| `bot1_sabit3` | — | 729 | **esit** (k=3) | **bot1** | temel | 30 | **EMEKLİ** (K171) |
+| `bot2_sabit3` | — | 729 | **esit** (k=3) | bot2 | kamu | 30 | **EMEKLİ** (K171) |
+| `bot2_sabit3_15` | — | 729 | **esit** (k=3) | bot2 | zaman | **15** | **EMEKLİ** (K171) |
 | `dar` | 0,75 | 24 | kapsam | bot2 | kamu | 30 | **EMEKLİ** (K100) |
 | `genis` | 0,75 | 288 | kapsam | bot2 | kamu | 30 | **EMEKLİ** (K100) |
 | `genis900` | 0,95 | 900 | kapsam | bot2 | kamu | 30 | **EMEKLİ** (K100) |

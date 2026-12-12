@@ -48,6 +48,12 @@ EMEKLI_NOT = {
                                  "esli pencerede ROI −%75,4 vs −%75,1"),
     "bot1_1800":  ("09.09.2026", "K161 — K118: bot1_900 ile ayni getiri, IKI KATI bedel; "
                                  "91 esli Altilida net −154.006 vs −63.542"),
+    "bot1_sabit3":    ("12.12.2026", "K171 — #27 DUSTU (K169): bot1_900 ile 6/6 9/9; +25 puanlik ROI "
+                                     "farki tek bilete dayali (cikinca −2,3), GA [−17,1 , +90,7]"),
+    "bot2_sabit3":    ("12.12.2026", "K171 — #27 DUSTU (K169): 141 esli Altilida 0 adet 6/6 (acgozlu900: 5); "
+                                     "ROI farki −15,5, GA [−39,3 , −1,0]"),
+    "bot2_sabit3_15": ("12.12.2026", "K171 — #27 DUSTU (K169): 6/6 1 vs acgozlu900_15 7; "
+                                     "ROI farki −17,1, GA [−44,6 , +1,4]"),
 }
 
 CSS = """<style>

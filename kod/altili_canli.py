@@ -135,9 +135,12 @@ KONFIG = {
     # icin 30dk'dan 15dk'ya top-3'u %97,1 ayni kaliyor (bot2'de %61,6) -> ayri kol acmanin
     # anlami yoktu (olculdu, K159). K161: ayri sayfa (altili_sabit3.html) KALDIRILDI --
     # uc tur emekli olunca ana sayfada 4+3=7 sutun kaldi, ayirmanin gerekcesi kalmadi.
-    "bot1_sabit3":    {"kombo": 729, "dagitim": "esit", "k": 3, "puan": "bot1", "aile": "temel", "aktif": True, "dk": 30},
-    "bot2_sabit3":    {"kombo": 729, "dagitim": "esit", "k": 3, "puan": "bot2", "aile": "kamu",   "aktif": True, "dk": 30},
-    "bot2_sabit3_15": {"kombo": 729, "dagitim": "esit", "k": 3, "puan": "bot2", "aile": "zaman",  "aktif": True, "dk": 15},
+    # K171 (12 Ara 2026): uc sabit-3 turu EMEKLI. BEKLEYENLER #27 on-kayitli olcutu uc ciftte
+    # de DUSTU (K169): 6/6 esleniginden yuksek degil, esli ROI farki GA sifirin ustunde degil.
+    # Satirlar SILINMEZ (K100 kurali) -- sicilleri raporlar/altili_emekli.html'de durur.
+    "bot1_sabit3":    {"kombo": 729, "dagitim": "esit", "k": 3, "puan": "bot1", "aile": "temel", "aktif": False, "dk": 30},
+    "bot2_sabit3":    {"kombo": 729, "dagitim": "esit", "k": 3, "puan": "bot2", "aile": "kamu",   "aktif": False, "dk": 30},
+    "bot2_sabit3_15": {"kombo": 729, "dagitim": "esit", "k": 3, "puan": "bot2", "aile": "zaman",  "aktif": False, "dk": 15},
 }
 
 
