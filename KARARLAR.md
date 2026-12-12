@@ -7389,3 +7389,39 @@ derse araştırma kolu kapanır ve akış K154'ün "hobi" statüsüne döner. Ay
 
 ## (f) BU KARARI NE ÇÜRÜTÜR
 İleri aşamada (≥200 yeni Altılı, kirlilik taşımayan veri) kapanış farkı GA alt ucu > 0 çıkarsa.
+
+---
+
+**K175 — #24 ÖN-KAYDI MÜHÜRLENDİ: "İKİLİ'de bot1, kalabalığın favori ikilisini geçiyor mu?"
+Ölçüt, betik (`kod/ikili_bot1_olcut.py`) ve tazelenmiş `altili_olasilik_bot1.csv` sonuç görülmeden
+git'e işlendi.** 13 Ara 2026.
+
+## (a) NEREDEN GELDİ
+#24, K125'in "AÇILIR" dediği ama 123 karar boyunca bakılmayan en ucuz bahis (İKİLİ %24,5). Tetik
+"sabit-3 işi bitince" idi; K169/K171 ile bitti. Aynı gece SİB (sabit oranlı) İKİLİ'nin yabancı
+yarışlarda %37-45 marjla pahalı olduğu görüldü → #24'ün konusu klasik havuz İKİLİ'si.
+
+## (b) KULLANICI KARARLARI (her biri seçenekli soruldu, Claude'un önerisiyle)
+1. **Kol: yalnız bot1.** Bot2 seçimlerinin ~%96'sı kamuyla aynı (K140-EK) → uyumsuz koşu az, güç
+   düşük; kalabalıktan gerçekten ayrışan tek kol bot1. Bot2 betimleme.
+2. **Bahis: yalnız İKİLİ.** En ucuz; tek hipotez. SIRALI İKİLİ yalnız İKİLİ geçerse.
+3. **Dönem: 2024-01-01..2026-12-12.** `altili_olasilik_bot1.csv`'de bot1 ≤2023 ile eğitiliyor
+   (kodda doğrulandı) → 2024+ tamamı OOS. En büyük örneklem "tek bilet" riskini küçültür.
+
+## (c) VERİ TAZELEME
+`altili_olasilik_bot1.csv` 19 Ağu'dan beri bayattı. Aynı `katilim.csv`'den (cmp: aynı) yeniden
+üretildi: eski 235.006 satırın tamamı korundu (bot1 en büyük fark 8,9e-13, bot2 2,1e-13, kamu 0),
+13.917 yeni satır eklendi (son race_kod 226854 → 229013).
+
+## (d) ÖLÇÜT
+Tam metin BEKLEYENLER #24'te. Özet: B1 = bot1'in en olası iki atı, K = kapanış oranı en düşük iki
+at; fark GA alt ucu > 0 ve en büyük üç ödeme çıkınca fark > 0 → DOĞRULANDI; aksi DÜŞTÜ; B1≠K < 6
+→ BAKILAMAZ; kalite kapısı %90.
+
+## (e) MÜHÜR ÖNCESİ SINAMA (`--sinama`, getiri HESAPLANMADAN)
+11.440 İKİLİ olayı · doğrulanan 11.399 (%99,6) · kombo eşleşmeyen 40 · biçim/eküri 1 · analiz
+11.358 (model kapsamı dışı 9, kapanış oranı eksik 32).
+
+## (f) KİRLİLİK
+Ölçütü yazan taraf K127/K170'i ve K174'ü gördü; İKİLİ'de bot1–kamu kıyasına bakılmadı.
+Beklenti DÜŞTÜ olarak önceden yazıldı.

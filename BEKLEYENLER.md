@@ -923,7 +923,26 @@ AYRI karar konusu"* demişti. Bu madde oraya bağlanır.
 (`kod/s1_olcum.py` o veriye bakıyor). O tarihten sonra, açılacaksa **ön-kayıtlı kol olarak**
 açılır: ne ölçüleceği ve neyin fikri öldüreceği önce yazılır (K33/K52).
 
-### 24. İKİLİ ve SIRALI İKİLİ — projede ölçülen EN UCUZ iki bahis, modelle HİÇ denenmedi
+### 24. İKİLİ ve SIRALI İKİLİ — projede ölçülen EN UCUZ iki bahis, modelle HİÇ denenmedi · **ÖN-KAYIT MÜHÜRLENDİ (K175)** — yalnız İKİLİ, yalnız bot1
+
+> ## ⚖️ K175 ÖN-KAYITLI ÖLÇÜT — sonuç görülmeden yazıldı ve git'e mühürlendi (13 Ara 2026)
+> **Betik:** `kod/ikili_bot1_olcut.py` · **Kullanıcı kararları:** (1) kol = yalnız bot1 (bot2 betimleme);
+> (2) bahis = yalnız İKİLİ (SIRALI İKİLİ ancak İKİLİ geçerse ayrı ön-kayıtla); (3) dönem 2024-01-01..2026-12-12
+> (bot1 eğitimi ≤2023 → tamamı OOS; İKİLİ birimi 1,00 TL sabit, K125).
+>
+> **OLAY:** dönemdeki her ödenmiş İKİLİ (ham sonuç `İKİLİ(a/b): x TL`); ADANA/ELAZIĞ/DİYARBAKIR/ŞANLIURFA hariç.
+> **KOLLAR (koşu başına tek kombinasyon, 1,00 TL):** B1 = bot1'in en olası iki atı · K = kapanış ganyan oranı
+> en düşük iki at · M = bot2 (yalnız betimleme). Eşitlikte küçük `no`; koşmaz atlar dışarıda.
+> **GETİRİ:** seçilen iki at = gerçek ilk iki ise İKİLİ temettüsü, değilse 0.
+> **ÖLÇÜ:** fark = ort. getiri(B1) − ort. getiri(K) (puan). Koşu bootstrap, 10.000, tohum 20261213, %95 çift yanlı.
+> **HÜKÜM:** DOĞRULANDI = GA alt ucu > 0 **ve** en büyük 3 ödeme (koşu başına iki kolun büyüğü) çıkınca fark > 0 →
+> SIRALI İKİLİ ayrı ön-kayıtla açılır (oynamak DEĞİL) · DÜŞTÜ = aksi → kol kapanır, alt-grup taraması YASAK ·
+> BAKILAMAZ = B1 ≠ K koşu sayısı < 6.
+> **KALİTE:** kombinasyon sonuçtaki ilk ikiyle birebir eşleşmeyen olay (beraberlik/eküri/biçim) dışarıda;
+> doğrulanan/tüm < %90 → GEÇERSİZ.
+> **MÜHÜR ÖNCESİ SINAMA (getiri hesaplanmadan):** 11.440 olay, doğrulanan 11.399 (%99,6), analiz 11.358.
+> **KİRLİLİK:** ölçütü yazan taraf K127/K170 (ÇİFTE bot1 düştü) ve K174'ü gördü; İKİLİ'de bot1–kamu kıyasına
+> bakılmadı. **Önceden yazılan beklenti: DÜŞTÜ.**
 **Eklendi:** 2026-09-08 · **TETİK: SIRASI GELİNCE** (kullanıcı: sabit-at-sayılı kupon işi bitsin,
 sonra bu) · **İlgili:** K21, K22, K25, K123, K125, K127, K140-EK
 
