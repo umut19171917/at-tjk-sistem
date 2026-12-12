@@ -1185,7 +1185,14 @@ varsayılmaz**.
 
 ---
 
-### 30. KAPANIŞ KIYASI — S1-a avantajı kapanış piyasasına karşı da sürüyor mu? · **ÖN-KAYIT MÜHÜRLENDİ (K173)** · tetik: geçmiş aşama HEMEN, ileri aşama SAYISAL (≥200 Altılı)
+### 30. KAPANIŞ KIYASI — **GEÇMİŞ AŞAMA: KAYBOLDU (K174)** · İLERİ AŞAMA AÇIK — tetik SAYISAL (≥200 Altılı, ~Mart 2027)
+> **K174 (12 Ara 2026) — GEÇMİŞ AŞAMA SONUCU:** 5.139 ayak / 262 olay (kapsam %85,7).
+> İsabet: BİZ %64,04 · ANI %61,12 · KAPANIŞ %67,91. **Kapanış farkı −3,87 puan [−5,33 , −2,42]**
+> (birincil) · kupon-anı farkı +2,92 [+1,95 , +3,89] · daralma +6,79 [+5,03 , +8,58]. Hüküm:
+> **KAYBOLDU** — K167-d doğrulandı; sistem kapanış piyasasından anlamlı biçimde KÖTÜ. Para
+> sorusu açılmaz. **Kesinleşmesi İLERİ aşamaya bağlı:** `python kod/kapanis_kiyas.py --asama ileri`
+> ≥200 Altılı dolunca (önce reddeder). Ayrıntı: KARARLAR K174.
+
 **Eklendi:** 2026-12-12 · **İlgili:** K112, K142, K167, K173 · **Betik:** `kod/kapanis_kiyas.py`
 
 **Tasarım kararları (kullanıcı, 12 Ara 2026):** (1) sıra: önce MEKANİZMA, avantaj sürerse PARA

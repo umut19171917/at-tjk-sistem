@@ -102,7 +102,10 @@ def hazirla(bas, son):
             "kapanis": (1.0 if z in ilk_n(gk, "ganyan_kapanis", n, True) else 0.0) if k_ok else np.nan,
             "yaris": (1.0 if z in ilk_n(gy, "kamu", n, False) else 0.0) if y_ok else np.nan,
         })
-    return pd.DataFrame(sat)
+    # K174: veri yokken (ileri asamanin ilk gunleri) bos tablo kolonsuz donuyordu -> groupby
+    # cokuyordu. Kolonlar sabitlendi; OLCUYE ETKISI YOK (gecmis asama ciktisi birebir ayni).
+    return pd.DataFrame(sat, columns=["tarih", "pist", "seq", "config", "biz", "olculebilir",
+                                      "ani", "kapanis", "yaris"])
 
 
 def boot(df, kolonlar, rng):

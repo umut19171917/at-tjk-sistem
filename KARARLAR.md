@@ -7338,3 +7338,54 @@ Tam metin BEKLEYENLER #30'da (bu kararla birlikte mühürlendi). Özet: kapanı�
 ## (e) KİRLİLİK
 Ölçütü yazan taraf S1-b'yi ve K167-c'yi gördü; beklenti KAYBOLDU olarak önceden yazıldı.
 İleri aşama bu kirliliği taşımaz — hükmün asıl güvencesi odur.
+
+---
+
+**K174 — #30 GEÇMİŞ AŞAMA: AVANTAJ KAYBOLDU. Sistem kupon-anı piyasasını yeniyor (+2,9 puan)
+ama KAPANIŞ piyasasından anlamlı biçimde KÖTÜ (−3,9 puan). K167-d hipotezi doğrulandı; para
+sorusu açılmaz. Kesinleşmesi ileri aşamaya (≥200 Altılı) bağlı.** 12 Ara 2026.
+
+## (a) MÜHÜRLÜ BETİĞİN ÇIKTISI (`kod/kapanis_kiyas.py --asama gecmis`, K173 mühründen sonra)
+Kapsam: 6.000 ayak, 280 olay; ölçülebilir %85,7 (kapı %80 geçildi) → analiz 5.139 ayak, 262 olay.
+
+| cetvel | isabet |
+|---|---|
+| BİZ (sistemin seçimi) | %64,04 |
+| ANI (kupon-anı kamu ilk n) | %61,12 |
+| **KAPANIŞ (kapanış oranı en düşük n)** | **%67,91** |
+
+| ölçü | değer | %95 GA |
+|---|---|---|
+| **kapanış farkı (BİRİNCİL)** | **−3,872 puan** | **[−5,332 , −2,424]** |
+| kupon-anı farkı | +2,919 | [+1,946 , +3,886] |
+| daralma | +6,791 | [+5,034 , +8,578] |
+
+**Hüküm (ön-kayıtlı): KAYBOLDU** — kapanış farkı GA alt ucu ≤ 0 ve daralma GA alt ucu > 0.
+
+## (b) BETİMLEME (hüküm üretmez)
+- bot1 ailesi (1.391 ayak): kapanış farkı −4,03 [−6,09 , −1,97] · kupon-anı farkı +6,54 [+3,73 , +9,29]
+- bot2 ailesi (3.748 ayak): kapanış farkı −3,82 [−5,59 , −2,09] · kupon-anı farkı +1,57 [+1,02 , +2,17]
+- yarış-anı (defter `kamu`, ~5 dk kala) farkı: −3,62 [−5,10 , −2,12]
+
+## (c) NE ANLAMA GELİYOR
+Beklenti (K173'te önceden yazılan) KAYBOLDU idi; sonuç bundan da güçlü: avantaj sıfıra inmiyor,
+**işaret değiştiriyor.** Aynı sayıda atla, kapanıştaki kalabalığın sıralaması kazananı sistemden
+yaklaşık 4 puan daha sık tutuyor — iki ailede de. Kupon anı ile kapanış arasında piyasa bilgi
+topluyor (K112'nin ölçtüğü olgunlaşma) ve bu bilgi sistemin bildiğini aşıyor. Ödeme kapanış
+havuzundan yapıldığı için S1-a'nın "kenarı" tahsil edilemez bir yanılsama: sistem, sonradan
+herkesin öğreneceği bilgiyi önceden kısmen tahmin ediyor, ama kalabalığın vardığı noktaya
+yetişemiyor. Bu, K140-EK'in "%96 kopya" bulgusunu ve −%77,5 sicili mekanizma düzeyinde açıklar.
+
+## (d) K142 / K167 ZİNCİRİNE ETKİSİ
+K167'de S1 "SAĞLANDI" — kural araştırma kolunu açık tuttu ve #30'u istedi. #30'un geçmiş aşaması
+S1-a'yı açıkladı: dirilen bir kenar değil, ölçüm cetvelinin hamlığı. İleri aşama da KAYBOLDU
+derse araştırma kolu kapanır ve akış K154'ün "hobi" statüsüne döner. Ayrışırsa İLERİ kazanır.
+
+## (e) KÜÇÜK KOD DÜZELTMESİ (mühürden SONRA — açıkça kayda geçiyor)
+`--asama ileri` veri yokken "eşik dolmadı" yerine çöküyordu (boş tablo kolonsuz dönüyordu).
+`hazirla()`'nın dönüş tablosuna kolon listesi eklendi. **Ölçüye etkisi yok:** geçmiş aşama
+çıktısı düzeltmeden önce ve sonra **bayt bayt aynı** (`cmp`); ileri aşama artık doğru şekilde
+"0 olay < 200" deyip çıkış kodu 2 ile reddediyor.
+
+## (f) BU KARARI NE ÇÜRÜTÜR
+İleri aşamada (≥200 yeni Altılı, kirlilik taşımayan veri) kapanış farkı GA alt ucu > 0 çıkarsa.
