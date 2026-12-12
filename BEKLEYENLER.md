@@ -923,7 +923,10 @@ AYRI karar konusu"* demişti. Bu madde oraya bağlanır.
 (`kod/s1_olcum.py` o veriye bakıyor). O tarihten sonra, açılacaksa **ön-kayıtlı kol olarak**
 açılır: ne ölçüleceği ve neyin fikri öldüreceği önce yazılır (K33/K52).
 
-### 24. İKİLİ ve SIRALI İKİLİ — projede ölçülen EN UCUZ iki bahis, modelle HİÇ denenmedi · **ÖN-KAYIT MÜHÜRLENDİ (K175)** — yalnız İKİLİ, yalnız bot1
+### 24. İKİLİ ve SIRALI İKİLİ — projede ölçülen EN UCUZ iki bahis, modelle HİÇ denenmedi · **ÖN-KAYIT MÜHÜRLENDİ (K175)** — yalnız İKİLİ, yalnız bot1 · **❌ DÜŞTÜ ve KAPANDI (K176)**
+> **K176 (13 Ara 2026) — SONUÇ:** 11.358 İKİLİ · B1 (bot1) isabet %12,30, ROI −%21,6 · K (kalabalık)
+> isabet %16,68, ROI −%24,3 · **fark +2,76 puan, %95 GA [−3,70 , +9,49]** (sıfırı içeriyor) · ilk 3 ödeme
+> hariç +0,81. Hüküm **DÜŞTÜ** → kol kapanır; SIRALI İKİLİ açılmaz. Ayrıntı: KARARLAR K176.
 
 > ## ⚖️ K175 ÖN-KAYITLI ÖLÇÜT — sonuç görülmeden yazıldı ve git'e mühürlendi (13 Ara 2026)
 > **Betik:** `kod/ikili_bot1_olcut.py` · **Kullanıcı kararları:** (1) kol = yalnız bot1 (bot2 betimleme);

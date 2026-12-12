@@ -7425,3 +7425,40 @@ at; fark GA alt ucu > 0 ve en büyük üç ödeme çıkınca fark > 0 → DOĞRU
 ## (f) KİRLİLİK
 Ölçütü yazan taraf K127/K170'i ve K174'ü gördü; İKİLİ'de bot1–kamu kıyasına bakılmadı.
 Beklenti DÜŞTÜ olarak önceden yazıldı.
+
+---
+
+**K176 — #24 İKİLİ: DÜŞTÜ. Bot1 kalabalıktan daha az tutturuyor ama daha çok ödenen ikilileri
+tutturuyor; net fark sıfırdan ayırt edilemiyor. Kol kapanır, SIRALI İKİLİ açılmaz.** 13 Ara 2026.
+
+## (a) MÜHÜRLÜ BETİĞİN ÇIKTISI (`kod/ikili_bot1_olcut.py`, K175 mühründen sonra)
+Kalite %99,6 (11.399 / 11.440) · analiz 11.358 İKİLİ (2024-01-01..2026-12-12).
+
+| kol | isabet | ROI |
+|---|---|---|
+| B1 bot1 (en olası iki at) | 1.397 (%12,30) | −%21,6 |
+| K kalabalık (kapanış oranı en düşük iki at) | 1.894 (%16,68) | −%24,3 |
+| M bot2 (betimleme) | 1.915 (%16,86) | −%25,0 |
+
+B1 ≠ K koşu: 8.017 (güç kapısı rahatça geçildi).
+**Fark (B1 − K): +2,76 puan, %95 GA [−3,70 , +9,49]** — sıfırı içeriyor. En büyük 3 ödeme hariç: +0,81.
+**Hüküm (ön-kayıtlı): DÜŞTÜ** — (a) koşulu tutmadı.
+
+## (b) NE ANLAMA GELİYOR
+- **Kalabalığın İKİLİ'si kesintiyi aynen ödüyor:** K'nin ROI'si −%24,3; K125'in bağımsız ölçtüğü İKİLİ
+  kesintisi %24,5. İki ayrı yoldan aynı sayı → havuz bu bahiste de etkin; ölçüm aygıtı tutarlı.
+- **Bot1 farklı ama daha iyi değil:** koşuların %71'inde kalabalıktan farklı ikili seçiyor, %26 daha
+  az tutturuyor, tutturduklarında daha çok kazanıyor; ikisi birbirini götürüyor. Bu, K109'un ayak
+  düzeyinde gördüğü "orana kör olmanın ders kitabı davranışı"nın İKİLİ'deki karşılığı.
+- **Bot2 = kalabalık:** M ile K yalnız 1.578 koşuda ayrışıyor (%14); fark −0,68 [−3,73 , +2,28].
+- Ucuz-vergi ekseni (K125'in "AÇILIR" dediği iki bahis: ÇİFTE ve İKİLİ) böylece **ikisi de** kenar
+  kapısında düştü (K127/K170, K176). Basit bahislerde de sistem kalabalığı yenmiyor.
+
+## (c) KAYIT NOTU — veri dosyası git'te büyük görünüyor
+K175 commit'inde `veri/altili_olasilik_bot1.csv` ~483 bin satır değişmiş görünüyor. Satır sonları
+aynı (LF); fark sayıların 16-17. basamağında (ör. 0,1190155127510608 → 0,11901551275106063): dosya
+farklı numpy sürümüyle üretildi. Değerler K175-c'deki gibi en fazla 8,9e-13 farklı — veri olarak aynı.
+
+## (d) BU KARARI NE ÇÜRÜTÜR
+Yeni bir mekanizma iddiası ve yeni veri (K33/K52). Alt-grup taraması (pist, saha, oran kovası)
+ön-kayıt gereği YAPILMAYACAK.
