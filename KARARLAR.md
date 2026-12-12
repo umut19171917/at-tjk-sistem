@@ -7274,3 +7274,35 @@ Kullanıcı onayı: K169 sonrası sunulan seçeneklerden "üç sabit-3 kolunu em
 Emeklilik bir ölçüt sonucunun uygulamasıdır, yeni bir iddia değildir. Sabit genişliğin işe
 yaradığına dair YENİ bir mekanizma iddiası ve YENİ veri gelirse kol yeniden açılabilir
 (K33/K52); "bir daha bakalım" gerekçe değildir.
+
+---
+
+**K172 — BEKLEYENLER #31 YAPILDI: `agirlik_refit.py` tarih hatası düzeltildi; K167-K170'in
+ölçüm betikleri `kod/`'a eklendi ve kayıtlı sayıları BİREBİR yeniden üretti.** 12 Ara 2026.
+
+Kullanıcı onayı: K171 sonrası sunulan seçeneklerden "#31'i hallet".
+
+## (a) HATA DÜZELTMESİ — `kod/agirlik_refit.py`
+Satır 80: `pd.to_datetime(d["tarih"], errors="coerce")` → `format="%d/%m/%Y"` eklendi, üstüne
+ASCII gerekçe yorumu. **Ölçüt değişmedi** (eşik, kollar, tohum, sınav dönemi aynı). AST: yalnız
+`hazirla` fonksiyonu değişti; K168'de geçici alanda koşulan düzeltilmiş kopyayla tüm fonksiyonlar
+AYNI → K168'in düzeltilmiş satırı bu dosyanın çıktısıdır. Mühürlü dosyaya dokunmanın gerekçesi:
+mühür ölçütü korur, hatayı değil; düzeltme ölçüt koşulup sonucu kaydedildikten SONRA yapıldı ve
+eski davranışın çıktısı da K168'de kayıtlı.
+
+## (b) YENİ BETİKLER (hepsi SALT-OKUNUR, hiçbir dosyaya yazmaz)
+
+| dosya | karar | ne yapar | yeniden üretim (geçici alanda, 12 Ara) |
+|---|---|---|---|
+| `kod/s1a_kontrol.py` | K167-b | eküri / mühür kayması / ≤25 Eyl kontrolleri + config dökümü | tüm satırlar K167-b ile AYNI |
+| `kod/s1a_ayak_dokum.py` | K167-c | S1-a farkının ayak × aile dökümü | tablo K167-c ile AYNI |
+| `kod/sabit3_olcut.py` | K169 | #27 ön-kayıtlı ölçütü, harfiyen | çıktı K169 ile AYNI |
+| `kod/cifte_bot1_olcut.py` | K170 | #18 ön-kayıtlı ölçütü, harfiyen | çıktı K170 ile AYNI |
+
+**Sabit havuz:** `s1a_kontrol` ve `s1a_ayak_dokum` config setini SABİT okur (K167 anındaki 7
+tür). K171 sonrası `aktif_konfig()` 4 tür verdiği için aksi hâlde K167 sayıları üretilemezdi.
+Sınama da bunu doğruladı: iki betik K171 düzenlemesi uygulanmış kopyada koşup aynı sayıları verdi.
+
+**Ön şart (betiklerin başında yazılı):** `cifte_bot1_olcut.py` taze `altili_olasilik_bot1.csv`
+ister (`altili_bot1_test.py --yenile`); `agirlik_refit.py` taze `ozellikli.csv` ister
+(`ozellik.py`). K110'un "türetilmiş veri elle tazelenir" uyarısı bu iki ölçüm için de geçerli.

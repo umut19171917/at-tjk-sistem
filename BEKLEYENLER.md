@@ -1194,7 +1194,12 @@ kamu cetveline karşı ölçülen isabet avantajı (+3,6 puan) **kapanış piyas
 mu ve **paraya** dönüyor mu? Ölçüt, veri görülmeden yazılmalı (K33/K52). Kol kurulana kadar
 K167'nin (d) yorumu yalnız hipotezdir.
 
-### 31. Geçici ölçüm betikleri + `agirlik_refit.py` tarih hatası — karar bekliyor
+### 31. ✅ YAPILDI (2026-12-12, K172) — tarih hatası düzeltildi, dört ölçüm betiği `kod/`'a eklendi
+**Sonuç:** `agirlik_refit.py` satır 80'e `format="%d/%m/%Y"` eklendi (AST: yalnız `hazirla`
+değişti). K167-K170 betikleri kalıcı: `s1a_kontrol.py` · `s1a_ayak_dokum.py` · `sabit3_olcut.py` ·
+`cifte_bot1_olcut.py` — dördü de kayıtlı sayıları birebir yeniden üretti. Ayrıntı: KARARLAR K172.
+
+### 31-özgün. Geçici ölçüm betikleri + `agirlik_refit.py` tarih hatası — karar bekliyor
 **Eklendi:** 2026-12-12 · **TETİK: KULLANICI** · **İlgili:** K150, K167-K170
 
 (1) `agirlik_refit.py` satır 80'de `format="%d/%m/%Y"` eksik (K168-a). Düzeltilmedi — kullanıcı

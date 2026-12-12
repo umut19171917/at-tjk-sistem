@@ -77,7 +77,10 @@ def race_struct(d):
 
 def hazirla():
     d = pd.read_csv(KOK / "veri" / "ozellikli.csv", low_memory=False)
-    d["dt"] = pd.to_datetime(d["tarih"], errors="coerce")
+    # K172 (12 Ara 2026) HATA DUZELTMESI: bicim verilmeyince pandas ilk degerden (01/01/2021)
+    # ay-once bicim cikariyor -> satirlarin %61'i NaT olup dusuyor, 45.650 satirda gun/ay
+    # yer degistiriyordu (K168). Olcut DEGISMEDI; yalniz tarih okunusu duzeltildi.
+    d["dt"] = pd.to_datetime(d["tarih"], format="%d/%m/%Y", errors="coerce")
     d = d[d["dt"].notna()]
     d = d[~d["kosmaz_b"].fillna(0).astype(bool)] if "kosmaz_b" in d else d
     for c in FEAT + ["ganyan_muhtemel", "kazandi"]:
