@@ -1273,7 +1273,7 @@ koda dokunulmamasını istedi. Canlı akışı etkilemiyor; yalnız bu ölçüm 
 YOK → yeniden üretilebilirlik (K150) için `kod/` altına eklenmesi önerilir. Parametreler ve
 tohumlar KARARLAR'da yazılı.
 
-### 32. ORTAK YENİDEN TEST — elenen ve hiç kullanılmayan parametreler, BİRLİKTE · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)**
+### 32. ORTAK YENİDEN TEST — elenen ve hiç kullanılmayan parametreler, BİRLİKTE · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)** · **BETİK MÜHÜRLENDİ (K177)**
 **Eklendi:** 2026-12-14 · **TETİK: SIRASI GELİNCE (Adım 1 veri hazırlığı → betik mühürü → ölçüm)** · **İlgili:** K32, K33, K102, K128, K129, K130, K174 · **Betik:** `kod/ortak_test.py` (Adım 1 sonunda, ölçmeden ÖNCE ayrıca mühürlenir)
 
 **NEREDEN GELDİ:** Kullanıcı (14 Ara 2026): *"insan bir Altılı oyuncusunun yok saymadığı ve kuponuna
@@ -1359,6 +1359,11 @@ izinsiz toplandı, engel yok) — yerine #33'teki toplama kuralları; (4) plan B
 > **N. ÇALIŞMA YERİ:** klasörün KOPYASI (K167 yöntemi). Canlı akışa, config'lere, görevlere DOKUNULMAZ.
 > Betik önce `--sinama` (sonuç hesaplamadan kapsam + çapa) → betik mühürü → ölçüm.
 
+**ADIM 1 YAPILDI (K177, 14 Ara 2026):** `kod/ortak_test.py` sınamadan geçti (çapa birebir, nokta-anında
+fark 0) ve sonuç görülmeden mühürlendi. Ön-kayıtta açık kalan noktalar betiğin başında (Y1–Y11);
+"(K129 evreni)" ifadesi birebir değil (K177-c). TEST evreni 2.977 koşu. **Sıradaki:** Adım 2-4 ölçümü
+(`--olc --adim 2|3|4`, klasörün kopyasında).
+
 ### 33. KOL B — İDMAN ve KOMİSER RAPORLARI (akışta OLMAYAN bilgi) · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)**
 **Eklendi:** 2026-12-14 · **TETİK: PARALEL (toplama hemen; test #32'nin hükmünden sonra)** · **İlgili:** #32, K102, SISTEM §8 ("feed genişlemeden model genişlemez")
 
@@ -1394,6 +1399,11 @@ engelliyor" demişti; ikisi de yanlıştı (iki örnekte sıkışma türü not g
 > **BEKLENTİ (HİPOTEZ):** düşük-orta — galop Türk oyuncularca yaygın kullanılıyor (fiyatta olabilir), ama
 > projede hiç sınanmamış TEK bilgi sınıfı.
 
+
+### 34. AÇIK SORU — "sistem verimli çalışmıyor" ne demek? · **kullanıcıyla HENÜZ konuşulmadı**
+**Eklendi:** 2026-12-14 · **TETİK: #32 Adım 2-4 raporlanınca sorulur** · Kullanıcı bu ifadeyi kullandı ve
+14 Ara'da henüz konuşulmadığını kendisi not etti. ANLAMA sorusudur: seçenek ya da örnek cevap verilmeden
+açık uçlu sorulur; cevap gelmeden yorum yazılmaz.
 
 ## ZAMANLI — takvime bağlı
 

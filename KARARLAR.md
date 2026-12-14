@@ -7462,3 +7462,77 @@ farklı numpy sürümüyle üretildi. Değerler K175-c'deki gibi en fazla 8,9e-1
 ## (d) BU KARARI NE ÇÜRÜTÜR
 Yeni bir mekanizma iddiası ve yeni veri (K33/K52). Alt-grup taraması (pist, saha, oran kovası)
 ön-kayıt gereği YAPILMAYACAK.
+
+---
+
+## 2026-12-14 — K177: #32 Adım 1 — veri hazırlığı, sınama ve BETİK MÜHÜRÜ (`kod/ortak_test.py`)
+
+**K177 — #32'nin betiği sınamadan geçti ve sonuç görülmeden mühürlendi. Çapa birebir tuttu
+(K128 alpha 0,1900 · Bot2 OOS 1,6987 · K129 üçlü OOS 1,7296; üçünde de fark 0,0000), nokta-anında
+denetiminde fark 0. Ön-kayıtta açık kalan noktalar betikte bağlandı (Y1–Y11); üç kayıt düzeltmesi
+var.** 14 Ara 2026.
+
+Kullanıcı onayı: sınama çıktısı gösterildi; sunulan seçeneklerden "Mühürle, sonra ölç".
+
+## (a) YÖNTEM
+Klasörün kopyası (K167 yöntemi): .venv/.git/.claude hariç 11.546 dosya. İki ayrı sağlama-toplamı
+geçişinde her seferinde BAŞKA dosyalar "farklı" göründü (bağlı klasörün toplu okumada verdiği geçici
+hata); her biri tek tek md5 ile yeniden okununca AYNI çıktı → kopya birebir. Veri anlık görüntüsü:
+`katilim.csv` md5 9f23643f7d30453e16e2f2893d8f1560 (14 Ara 07:31). Betik bu md5'i bir kapı olarak
+denetler; başka bir dosyayla ölçüm koşmaz. Canlı akışa, config'lere, görevlere dokunulmadı.
+
+## (b) SINAMA ÇIKTISI (`python kod/ortak_test.py --sinama`, hiçbir sonuç hesaplanmadan)
+
+| kapı | beklenen | ölçülen | durum |
+|---|---|---|---|
+| nokta-anında: veri 2026-08-18'de kesilip baştan kuruldu, o güne kadarki satırlar | fark 0 | 121.810 satır × 41 sütun, en büyük fark 0,00e+00 | GEÇTİ |
+| çapa K128 alpha (veri ≤ 2026-08-18; 7.259 / 2.592 / 4.115 koşu) | 0,1900 | 0,1900 | TUTTU |
+| çapa K128 Bot2 OOS | 1,6987 | 1,6987 | TUTTU |
+| çapa K129 üçlü OOS (race_kod ≤ 226854; 3.170 / 5.188 koşu) | 1,7296 | 1,7296 (katsayılar 0,048 · 0,473 · 0,586) | TUTTU |
+
+Kapsam: bot1/GenişBot1 eğitimi 7.259 koşu (2021-23, tüm kapsam) · harman 2024: 1.489 · TEST: 2.977
+(2025-01-01..2026-12-13; 14 Ara sonuçları anlık görüntüde yok). F1 38 sütun, F2 122 sütun. 16 adayın
+ham doluluğu %74,8–%100 (kazanmayla ilişkisine bakılmadı).
+
+Kör duman (kazananlar RASTGELE, çıktı anlamsız): Adım 2 / 3 / 4 uçtan uca çalıştı (53 / 1 / 27 sn).
+Adım 4'ün hızlı bootstrap'ı tek tek yeniden fit ile karşılaştırıldı: fark ≤ 1,1e-16.
+
+## (c) KAYIT DÜZELTMELERİ
+1. #32-A'daki "(K129 evreni)" ifadesi birebir DEĞİL: K129'un fiilî evreni Arap koşularını da içeriyordu
+   (5.188 test koşusunun 2.291'i) ve AGF'si eksik ATI düşürüp koşuyu tutuyordu. Betik #32-A'nın açık
+   tanımını uygular (yalnız İngiliz, AGF tam).
+2. K129-(a)/(b)'deki "6.695 koşu" ve tek-kaynak log-loss'ları (AGF 1,7817 · kamu 1,8047), Y0 kapısının
+   (1,7296) hesaplandığı kümede TUTMUYOR: o küme 5.188 koşu; aynı ölçüler orada 1,7337 · 1,7574 (ikili
+   harman 1,7510 ve üçlü 1,7296 ise birebir). Kapı sonucu değişmez; tabloların hangi kümede hesaplandığı
+   DOĞRULANMADI.
+3. `going_uygunluk` / `mesafe_uygunluk` kodu git'te YOK (K33 onları git kurulmadan önce sildi). K33
+   metninden kuruldu: going kovası = going_agirlik > 0, mesafe kovası = mes_kova, desen zemin_galip_oran.
+   2026-06-30'a kadarki kapsamda doluluk %87,8 / %76,6 = K33'ün kaydı. Tanımın birebirliği
+   DOĞRULANMADI (tek iz doluluk).
+
+## (d) BETİĞİN BAĞLADIĞI YORUMLAR (tam metin betiğin başında, Y1–Y11)
+- **Y1 evren:** İngiliz + EXCL dışı + tek galip + ≥4 at + AGF TAM (bütün atlarda dolu VE
+  |toplam − 100| ≤ 0,5) + kamu tam. Toleransın dışında kalan 1.556 koşunun HEPSİNDE bahisten sonra
+  çekilmiş (koşmaz) at var; çekilen atın AGF'si eklenince hepsi 100 ± 0,5 (ölçüldü). Bu okuma TEST'ten
+  499 koşu çıkarır (geniş okumayla 3.476 olurdu).
+- **Y2/Y3:** bot1 ve GenişBot1 AGF kullanmadığı için ikisi de 2021-23 kapsamının tamamında eğitilir;
+  M1'in bot1'i K128 tabanının kendisi.
+- **Y5:** antrenör 30 gün, jokey×antrenör 365 gün, baba×zemin, anne-baba×zemin YALNIZ önceki günlerden.
+- **Y6:** geç çıkışta "Metre" 2,4'e bölünür (1 boy ≈ 2,4 m; Daily Racing Form sözlüğü, Racing TV —
+  yaklaşık kabul); alan boşsa 0. Tempo pari ırk × şehir × zemin × mesafe, ≤2024 medyanı.
+- **Y7–Y10:** F2'de 28 sürekli özellik K128 spline tabanıyla; ceza = (lambda/2)·Σbeta²; Adım 3
+  grupları koşu düzeyinde (going boş koşular yalnız pist testinden çıkar, 72 / 7 koşu); Adım 4'te
+  theta, M0 skoru ofset tutularak fit, GA koşu bootstrap'ıyla.
+- **Y11:** veri anlık görüntüsü kapısı (md5).
+
+## (e) HATA KAYDI (süreç; ölçüme etkisi yok)
+- Bağlı klasör toplu okumada ara sıra geçici hata verdi → **kural:** kopya, tek geçişle değil dosya
+  dosya md5 ile doğrulanır.
+- `groupby().rolling()` çıktısının satır sırasının girdiyle aynı olduğu varsayıldı; denetimde yanlış
+  çıktı, kullanılmadan önce anahtarla birleştirmeye çevrildi → **kural:** sıra varsayma, anahtarla eşle.
+- Adım 3'te `race_struct` üç değer döndürürken iki değer açılıyordu; kör duman yakaladı → **kural:**
+  mühürden önce her adım kör dumanla uçtan uca koşulur.
+
+## (f) BU KARARI NE ÇÜRÜTÜR
+Mühürlü betiğin herhangi bir satırının, açıkça kayda geçirilmeden değişmesi. Ölçüm yalnız bu
+commit'teki `kod/ortak_test.py` ve md5'i aynı `katilim.csv` ile koşulur.
