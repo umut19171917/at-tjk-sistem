@@ -45,10 +45,15 @@ sys.path.insert(0, str(KOK / "kod"))
 SITE = "https://www.tjk.org"
 IDMAN_ILK = "/TR/YarisSever/Query/Data/IdmanIstatistikleri"
 IDMAN_SAYFA = "/TR/YarisSever/Query/DataRows/IdmanIstatistikleri"
-KOMISER_ILK = "/TR/YarisSever/Query/Data/KomiserRaporlari"
-KOMISER_SAYFA = "/TR/YarisSever/Query/DataRows/KomiserRaporlari"
+PDF_KOK = "https://medya-cdn.tjk.org/raporftp/YarisBilgileri"
+# Sehir no: sitenin kendi Komiser Raporlari formundaki secenek degerleri (QueryParameter_SehirId);
+# listedeki 7 PDF adresiyle capraz dogrulandi (K180). Anahtar = ham/sonuclar dosya adindaki sehir.
+SEHIR_NO = {"ADANA": 1, "IZMIR": 2, "ISTANBUL": 3, "BURSA": 4, "ANKARA": 5, "SANLIURFA": 6,
+            "ELAZIG": 7, "DIYARBAKIR": 8, "DBAKIR": 8, "KOCAELI": 9, "ANTALYA": 10}
+# K180: www.tjk.org SORGU sayfalari betige 504/502 donuyor (tarayiciya 200; ana sayfa ve PDF sunucusu
+# betige 200). Idman yalniz o sorgu sayfalarinda -> TJK'den erisim gelene kadar KAPALI.
+IDMAN_ACIK = False
 IDMAN_SIRA = "Id Desc"            # olculdu: tekil ve hizli; "IDMANTARIH Desc" ~10 sn/sayfa
-KOMISER_SIRA = "Tarih DESC"       # sayfalayici formundaki varsayilan (olculdu)
 HEADERS = {"User-Agent": "Mozilla/5.0 (kolb_topla.py veri arsivleme; kisisel arastirma)",
            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
            "Accept-Language": "tr-TR,tr;q=0.9"}
@@ -64,7 +69,8 @@ ILK_GUN = date(2021, 1, 1)         # arsivin basi; idman kaydi Mart 2022'de var,
 CIKTI = KOK / "veri" / "kolb"
 KOMISER_DIR = CIKTI / "komiser"
 IDMAN_DIR = CIKTI / "idman"
-LISTE = CIKTI / "komiser_liste.csv"
+YOK = CIKTI / "komiser_yok.txt"          # 404 donen PDF adresleri (bir kez denenir)
+HAM_SONUC = KOK / "veri" / "ham" / "sonuclar"
 DURUM = CIKTI / "durum.json"
 KILIT = CIKTI / "kolb.kilit"
 LOG = CIKTI / "kolb_log.txt"
@@ -272,45 +278,18 @@ def komiser_satirlari(html):
 
 
 # ------------------------------------- KOMISER -------------------------------------------
-def komiser_liste(ist):
-    """Tum liste sayfalarini cek -> komiser_liste.csv (PDF adresleri). Liste bir kez cekilir."""
-    if LISTE.exists():
-        with open(LISTE, encoding="utf-8") as f:
-            return list(csv.DictReader(f))
-    q = urllib.parse.urlencode({"QueryParameter_SehirId": "-1", "QueryParameter_Tarih": "",
-                                "Era": "past", "Sort": ""})
-    kod, veri = ist.getir(f"{SITE}{KOMISER_ILK}?{q}")
-    html = veri.decode("utf-8", "ignore")
-    m = re.search(r"Toplam\s*([0-9.]+)", re.sub(r"<[^>]+>", " ", html))
-    toplam = m.group(1) if m else "?"
-    satirlar = komiser_satirlari(html)
-    p = 1
-    while True:
-        q = urllib.parse.urlencode({"PageNumber": str(p), "Sort": KOMISER_SIRA})
-        kod, veri = ist.getir(f"{SITE}{KOMISER_SAYFA}?{q}", ajax=True, son_sayfa_404=True)
-        if kod == 404:
-            break
-        yeni = komiser_satirlari(veri.decode("utf-8", "ignore"))
-        if not yeni:
-            break
-        satirlar.extend(yeni)
-        p += 1
-    tekil = len({s["PDF"] for s in satirlar})
-    beklenen = int(toplam.replace(".", "")) if toplam.replace(".", "").isdigit() else None
-    if not tekil or (beklenen and tekil < 0.95 * beklenen):
-        uyar(f"komiser listesi tutarsiz (site {toplam}, tekil {tekil}). Liste yazilmadi; durdu.")
-        raise Durdur("komiser listesi tutarsiz")
-    alanlar = sorted({k for s in satirlar for k in s})
-    CIKTI.mkdir(parents=True, exist_ok=True)
-    tmp = LISTE.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=alanlar)
-        w.writeheader()
-        w.writerows(satirlar)
-    os.replace(tmp, LISTE)
-    logla(f"komiser listesi: {len(satirlar)} satir, {len({s['PDF'] for s in satirlar})} tekil PDF, "
-          f"{p} liste sayfasi (sitede toplam {toplam})")
-    return satirlar
+def komiser_adresleri():
+    """ham/sonuclar dosya adlarindan (YYYYAAGG_SEHIR.json) PDF adresleri, yeniden eskiye."""
+    out = []
+    for f in HAM_SONUC.glob("*.json"):
+        m = re.match(r"(\d{8})_([A-Z]+)\.json$", f.name)
+        if not m or m.group(2) not in SEHIR_NO:
+            continue
+        g = datetime.strptime(m.group(1), "%Y%m%d").date()
+        if g < ILK_GUN:
+            continue
+        out.append((g, f"{PDF_KOK}/{g:%Y}/{g:%Y%m%d}{SEHIR_NO[m.group(2)]}.pdf"))
+    return [u for _, u in sorted(set(out), reverse=True)]
 
 
 def pdf_yolu(url):
@@ -328,15 +307,16 @@ def pdf_tarihi(url):
 
 
 def komiser_topla(ist):
-    liste = komiser_liste(ist)
-    hedef = sorted({s["PDF"] for s in liste if (pdf_tarihi(s["PDF"]) or ILK_GUN) >= ILK_GUN},
-                   key=lambda u: pdf_tarihi(u) or ILK_GUN, reverse=True)
-    eksik = [u for u in hedef if not pdf_yolu(u).exists()]
-    logla(f"komiser: hedef {len(hedef)} PDF, eksik {len(eksik)}")
+    hedef = komiser_adresleri()
+    yok = set(YOK.read_text(encoding="utf-8").split()) if YOK.exists() else set()
+    eksik = [u for u in hedef if not pdf_yolu(u).exists() and u not in yok]
+    logla(f"komiser: hedef {len(hedef)} PDF, eksik {len(eksik)}, daha once 404 {len(yok)}")
     for u in eksik:
         kod, veri = ist.getir(u, son_sayfa_404=True)
         if kod == 404:
             logla(f"komiser PDF yok (404): {u}")
+            with open(YOK, "a", encoding="utf-8") as f:
+                f.write(u + "\n")
             continue
         if not veri.startswith(b"%PDF"):
             logla(f"komiser: PDF degil, kaydedilmedi: {u}")
@@ -434,26 +414,22 @@ def kilit_birak():
 
 # --------------------------------------- ANA ---------------------------------------------
 def sinama():
-    """Pencereye uyar; 1 komiser liste sayfasi + dunun 1 idman sayfasi. Diske YAZMAZ."""
+    """Pencereye uyar; en yeni 1 komiser PDF'i (+ idman aciksa dunun 1 sayfasi). Diske YAZMAZ."""
     print("SINAMA — dosya yazilmaz. Pencere acik mi:", pencere_acik())
     ist = Istemci(yaz=False)
-    q = urllib.parse.urlencode({"QueryParameter_SehirId": "-1", "QueryParameter_Tarih": "",
-                                "Era": "past", "Sort": ""})
-    kod, veri = ist.getir(f"{SITE}{KOMISER_ILK}?{q}")
-    k = komiser_satirlari(veri.decode("utf-8", "ignore"))
-    print(f"komiser liste: HTTP {kod}, {len(k)} satir, alanlar {sorted(k[0]) if k else '-'}")
-    for s in k[:3]:
-        print("   ", s)
-    g = date.today() - timedelta(days=1)
-    q = urllib.parse.urlencode({"QueryParameter_IDMANTARIH": f"{g:%d.%m.%Y}", "Era": "past",
-                                "Sort": IDMAN_SIRA})
-    kod, veri = ist.getir(f"{SITE}{IDMAN_ILK}?{q}")
-    s = idman_satirlari(veri.decode("utf-8", "ignore"))
-    print(f"idman {g}: HTTP {kod}, {len(s)} satir, alanlar {sorted(s[0]) if s else '-'}")
-    for r in s[:3]:
-        print("   ", r)
-    dolu = {a: sum(1 for r in s if r.get(a)) for a in (sorted(s[0]) if s else [])}
-    print("    dolu alan sayilari:", dolu)
+    adres = komiser_adresleri()
+    print(f"komiser: arsivden {len(adres)} PDF adresi uretildi; ilk: {adres[0] if adres else '-'}")
+    if adres:
+        kod, veri = ist.getir(adres[0], son_sayfa_404=True)
+        print(f"   HTTP {kod} · {len(veri or b''):,} bayt · PDF mi: {bool(veri) and veri[:4] == b'%PDF'}")
+    if IDMAN_ACIK:
+        g = date.today() - timedelta(days=1)
+        q = urllib.parse.urlencode({"QueryParameter_IDMANTARIH": f"{g:%d.%m.%Y}", "Era": "past",
+                                    "Sort": IDMAN_SIRA})
+        kod, veri = ist.getir(f"{SITE}{IDMAN_ILK}?{q}")
+        print(f"idman {g}: HTTP {kod}, {len(idman_satirlari(veri.decode('utf-8', 'ignore')))} satir")
+    else:
+        print("idman: KAPALI (K180)")
     print(f"istek: {ist.istek}")
 
 
@@ -462,7 +438,7 @@ def durum_goster():
     pdf = sum(1 for _ in KOMISER_DIR.rglob("*.pdf")) if KOMISER_DIR.exists() else 0
     gun = sum(1 for _ in IDMAN_DIR.rglob("*.csv")) if IDMAN_DIR.exists() else 0
     hedef_gun = (date.today() - timedelta(days=1) - ILK_GUN).days + 1
-    print(f"komiser PDF: {pdf} · idman gunu: {gun}/{hedef_gun} · engel: {d.get('engel', 0)}/{ENGEL_KAPAT}"
+    print(f"komiser PDF: {pdf}/{len(komiser_adresleri())} · idman gunu: {gun}/{hedef_gun} (idman {'acik' if IDMAN_ACIK else 'KAPALI'}) · engel: {d.get('engel', 0)}/{ENGEL_KAPAT}"
           f" · kol {'KAPALI' if d.get('kapali') else ('ASKIDA' if d.get('askida') else 'acik')}"
           f" · pencere {'ACIK' if pencere_acik() else 'kapali'}")
 
@@ -493,7 +469,8 @@ def main():
     try:
         logla("basladi")
         komiser_topla(ist)
-        idman_topla(ist)
+        if IDMAN_ACIK:
+            idman_topla(ist)
         logla(f"TAMAM: toplama bitti ({ist.istek} istek)")
         d = durum_oku()
         if not d.get("tamam_bildirildi"):

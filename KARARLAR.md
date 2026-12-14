@@ -7696,3 +7696,35 @@ durduruldu; görev her 30 dk'da uyanıp hemen çıkıyor.** 14 Ara 2026.
 Toplanan veri: 0. Engel sayacı 0/3 (504 "engel" sayılmıyor; yalnız 403/429/503). Görev kurulu ama
 toplayıcı ASKIDA. Görevi tamamen durdurmak: `kolb_gorev_durdur.bat`. Dürüst yollar: TJK'ye erişim/veri
 talebi yazmak ya da Kol B'yi beklemeye almak.
+
+---
+
+## 2026-12-14 — K181: K180'in teşhisi DÜZELDİ — yalnız SORGU sayfaları betiğe kapalı; komiser PDF'leri PDF sunucusundan toplanıyor, idman KAPALI (TJK'ye yazılacak)
+
+**K181 — Betik `www.tjk.org` ana sayfasından ve PDF sunucusundan (`medya-cdn.tjk.org`) 0,2–0,5 sn'de 200
+alıyor; yalnız sorgu sayfaları (idman, rapor listesi) 502/504 dönüyor. Komiser PDF adresleri artık rapor
+listesinden değil, arşivin gün×hipodrom listesinden üretiliyor (4.506 adres). İdman toplaması TJK'den
+erişim gelene kadar KAPALI. Kullanıcı onayı: "İkisini de yap".** 14 Ara 2026.
+
+## (a) TANI (VERİ — `kod/kolb_cdn_test.py`, `kod/kolb_referer_test.py`, aynı dürüst User-Agent)
+| istek | sonuç |
+|---|---|
+| PDF 2026/202612144.pdf | HTTP 200 · 0,5 sn · 79.937 bayt · gerçek PDF |
+| PDF 2026/202612131.pdf | HTTP 200 · 0,2 sn · 77.645 bayt · gerçek PDF |
+| `www.tjk.org/` | HTTP 200 · 0,2 sn |
+| idman sorgusu + Referer (tek deneme) | **HTTP 502 · 27,7 sn** |
+
+K180'deki "site betiğe kapalı" teşhisi YANLIŞTI (Claude): kapalı olan yalnız sorgu sayfaları. Referer
+eklemek düzeltmedi; başka bir deneme yapılmadı (tek deneme sözü). Nedeni DOĞRULANMADI.
+Kullanıcının sorusu ("daha önce TJK'den yıllarca veri çektik"): o arşivin TAMAMI `ebayi.tjk.org`'dan
+(kazi.py, gunluk.py, rapor_ortak.py ve kazi_log'daki bütün adresler) — orada idman/komiser alanı yok.
+
+## (b) ŞEHİR NUMARALARI
+Sitenin kendi Komiser Raporları formundaki seçenek değerleri: Adana 1 · İzmir 2 · İstanbul 3 · Bursa 4 ·
+Ankara 5 · Şanlıurfa 6 · Elazığ 7 · Diyarbakır 8 · Kocaeli 9 · Antalya 10. Rapor listesinin ilk
+sayfasındaki 7 şehrin PDF adresleriyle çapraz doğrulandı (7/7).
+
+## (c) TOPLAYICI DEĞİŞİKLİĞİ (`kod/kolb_topla.py`)
+Komiser: arşivden 4.506 adres, yeniden eskiye; 404 dönen adres `komiser_yok.txt`'ye yazılır, bir daha
+denenmez. İdman: `IDMAN_ACIK = False`. `durum.json`'daki "askida" bayrağı kaldırıldı; görev bir sonraki
+uyanışında (19:20) toplamaya başlar. Kaba süre: 4.506 × (~0,3 sn + 3 sn) ≈ 4 saat → bu gece biter.
