@@ -1273,6 +1273,128 @@ koda dokunulmamasını istedi. Canlı akışı etkilemiyor; yalnız bu ölçüm 
 YOK → yeniden üretilebilirlik (K150) için `kod/` altına eklenmesi önerilir. Parametreler ve
 tohumlar KARARLAR'da yazılı.
 
+### 32. ORTAK YENİDEN TEST — elenen ve hiç kullanılmayan parametreler, BİRLİKTE · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)**
+**Eklendi:** 2026-12-14 · **TETİK: SIRASI GELİNCE (Adım 1 veri hazırlığı → betik mühürü → ölçüm)** · **İlgili:** K32, K33, K102, K128, K129, K130, K174 · **Betik:** `kod/ortak_test.py` (Adım 1 sonunda, ölçmeden ÖNCE ayrıca mühürlenir)
+
+**NEREDEN GELDİ:** Kullanıcı (14 Ara 2026): *"insan bir Altılı oyuncusunun yok saymadığı ve kuponuna
+parametre olarak eklediği şeyleri geriye dönük tek tek test edip atmamız sistemin çerçevesini daraltmış
+olabilir mi? Canlıda bunları kısıtlamadan hiç denemedik."* Teşhis edilen ÜÇ daralma: (1) parametreler
+DOĞRUSAL koşul logitte TEK TEK sınanıp atıldı (K32/K33/K102) — K128 doğrusal olmayan biçimin bot1'i 46 kat
+daha çok iyileştirdiğini gösterdi ama atılanlar o biçimde hiç yeniden sınanmadı; (2) koşu düzeyindeki bilgi
+(sınıf, mesafe, pist durumu, saha) koşu-içi z-skorda sıfırlanıyor; (3) ortalama log-loss ölçütü koşullu
+etkileri boğuyor. "Canlıda kısıtsız eklemek" REDDEDİLDİ: ±5 puanı ayırt etmek ~15.000 kupon ister (K140-EK).
+
+**KULLANICI KARARLARI (her biri seçenekli soruldu, Claude'un önerisiyle):** (1) madde madde değil TEK
+ORTAK test; (2) idman/komiser kolu (#33) PARALEL; (3) TJK'den izin ön koşul DEĞİL (emsal: 6 yıllık arşiv
+izinsiz toplandı, engel yok) — yerine #33'teki toplama kuralları; (4) plan BEKLEYENLER + git.
+
+> ## ⚖️ ÖN-KAYITLI ÖLÇÜT — sonuç görülmeden yazıldı ve git'e mühürlendi (14 Ara 2026)
+>
+> **A. VERİ VE BÖLÜMLEME:** evren = İngiliz, izinli pist (EXCL dışı), AGF'si tam (koşu içi toplam ~100)
+> ve tek kazananlı koşular (K129 evreni). Eğitim 2021-01-01..2023-12-31 · harman 2024 · **TEST
+> 2025-01-01..2026-12-14** (mühür günü; sonrası bu ölçüte girmez).
+>
+> **B. ÇAPA (Kapı 0):** aynı betik önce K128 tabanını (alpha +0,190 · Bot2 OOS 1,6987) ve K129 üçlü
+> harmanını (OOS 1,7296) **±0,0005** içinde yeniden üretmeli; tutmazsa ölçüm GEÇERSİZ.
+>
+> **C. ADAY LİSTESİ (sabit, 16).** Hepsi nokta-anında (yalnız koşudan önceki veri, `shift(1)`), sürekli
+> olanlar koşu içi z-skorlu, eksik = 0 (nötr).
+> - Daha önce reddedilen (4): `going_uygunluk`, `mesafe_uygunluk` (K33), `taki_kalkan` (K32),
+>   `kulvar_uygunluk` (K102) — tanımlar birebir.
+> - katilim.csv'de olup kullanılmayan (8): **sınıf değişimi** (koşu seviyesi = koşudaki atların HP
+>   ortalaması; değişim = bu koşunun seviyesi − atın önceki koşusunun seviyesi) · mesafe değişimi (m) ·
+>   kilo değişimi (kg) · HP değişimi · apranti indirimi · fazla kilo · antrenörün son 30 gün isabeti ·
+>   jokey×antrenör ikilisinin son 365 gün isabeti.
+> - Ham veride olup düzleştirmede atılan (4): **geç çıkış** (önceki koşuda startta kaybedilen boy,
+>   `GECCIKIS_BOY`; yoksa 0) · **tempo** (önceki koşunun `SON800` süresinin şehir×zemin×mesafe ≤2024
+>   medyanından sapması) · babanın yavrularının bu zemindeki önceki galip oranı · anne-babanın
+>   (`ANNEBABA`) aynısı.
+> - KAPSAM DIŞI: `KGS` (dinlenme süresiyle %98 birebir aynı — 114.162 satırın 111.889'u) · `SON20`
+>   (anlamı doğrulanmadı + kirlilik, bkz. L).
+>
+> **D. MODEL BİÇİMLERİ (yalnız iki; gradient boosting YOK — K128-B3 aşırı uydurdu):**
+> - **F1:** 17 mevcut + 16 aday özellik + K128-B1'in 5 etkileşim terimi, L2 cezalı koşul logit.
+> - **F2:** aynı özellikler, sürekli olanlar K128-B2 spline tabanıyla (çeyrek düğümler, eğitimden), L2 cezalı.
+> - Ceza ızgarası {0; 0,1; 1; 10; 100}; seçim EĞİTİM İÇİNDE (2021-22 eğit, 2023 ayar), sonra 2021-23 ile
+>   yeniden fit. **F1/F2 seçimi 2024 harman log-loss'u ile**; TEST'e yalnız seçilen girer.
+>
+> **E. KIYAS CETVELLERİ** ("olasılığa çevir" = softmax; katsayılar 2024'te fit):
+> - **M0 piyasa** = olasılığa çevir( gamma × log kamu + delta × log AGF )
+> - **M1 mevcut** = olasılığa çevir( alpha × log bot1 + gamma × log kamu + delta × log AGF )
+> - **M2 yeni** = olasılığa çevir( alpha × log GenişBot1 + gamma × log kamu + delta × log AGF )
+> - `kamu` = `ganyan_muhtemel` = kapanış kopyası (K130) → kıyas EN GÜÇLÜ rakiple; para çıkarımı YAPILMAZ.
+>
+> **F. ÖLÇÜ:** birincil **fark = LL(M2) − LL(M1)**, TEST'te; LL = koşu başına ortalama −log p(kazanan).
+> Koşu bootstrap, 10.000 tekrar, tohum 20261214, %95 çift yanlı GA.
+>
+> **G. HÜKÜM:**
+> - **GEÇTİ:** fark ≤ −0,0010 **ve** GA üst ucu < 0 → kupon/para sorusu AYRI ön-kayıtla açılır.
+> - **DÜŞTÜ:** GA üst ucu ≥ 0 → "akış içi parametreleri yanlış daraltmadık" hükmü.
+> - **BELİRSİZ:** GA üst ucu < 0 ama fark > −0,0010 → bilgi var ama ihmal edilebilir; kupon kolu açılmaz.
+>
+> **H. BETİMLEME (hüküm üretmez):** LL(M2) − LL(M0) (paraya dönme için kaba eşik −0,05 nat, 14 Ara
+> analizi) · hangi özelliklerin ağırlık aldığı.
+>
+> **I. KOŞU TİPİ (Adım 3):** M0'a grup başına sıcaklık eklenir: olasılık ∝ (piyasa olasılığı)^tau_grup;
+> tau 2021-24'te fit, TEST 2025-26. DÖRT ayrı test: sınıf ailesi (Maiden / Şartlı+Satış / Handikap /
+> KV+G+diğer) · saha (≤8 / 9-11 / ≥12) · mesafe (≤1400 / 1500-1900 / ≥2000) · pist durumu (normal /
+> normal dışı). Her biri: fark ≤ −0,0010 **ve** Bonferroni GA (%98,75) üst ucu < 0 → GEÇTİ.
+>
+> **J. ALT GRUPLAR (Adım 4):** M0'a tek terim; 2021-24'te fit, TEST 2025-26.
+> - **H1** son koşusunda startta ≥2 boy kaybeden at (gösterge).
+> - **H2** ilk koşusu ya da bu zemine ilk çıkışı olan at; terim = babanın bu zemindeki oranı (z).
+> - **H3** sınıf düşüren at (bu koşunun seviyesi < önceki koşusunun seviyesi; gösterge).
+> Her biri: terimin Bonferroni GA'sı (%98,33) sıfırı dışlar **ve** TEST log-loss'u iyileşir → GEÇTİ.
+>
+> **K. DURDURMA:** Adım 2, 3 ve 4'ün ÜÇÜ de düşerse akış içi veri kolu KAPANIR; açık tek kol #33.
+>
+> **L. KİRLİLİK BEYANI:** ölçütü yazan taraf (Claude) mühürden önce şunları gördü: `GECCIKIS_BOY` doluluğu
+> (%8,9), `SON800` doluluğu (%96,6), KGS = dinlenme süresi, sınıf adlarının dağılımı, `SON20`'nin
+> kazanan/kaybeden ortalaması (17,4 / 16,2 — SON20 bu yüzden kapsam dışı). Başka hiçbir adayın kazanmayla
+> ilişkisine bakılmadı. **Önceden yazılan beklenti: DÜŞTÜ** (K33, K102, K128, K129'un yönü).
+>
+> **M. KARAR SINIRI:** GEÇTİ çıksa BİLE canlı para demek değildir (K98, K140-EK); yalnız para sorusunun
+> ön-kaydını açar.
+>
+> **N. ÇALIŞMA YERİ:** klasörün KOPYASI (K167 yöntemi). Canlı akışa, config'lere, görevlere DOKUNULMAZ.
+> Betik önce `--sinama` (sonuç hesaplamadan kapsam + çapa) → betik mühürü → ölçüm.
+
+### 33. KOL B — İDMAN ve KOMİSER RAPORLARI (akışta OLMAYAN bilgi) · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)**
+**Eklendi:** 2026-12-14 · **TETİK: PARALEL (toplama hemen; test #32'nin hükmünden sonra)** · **İlgili:** #32, K102, SISTEM §8 ("feed genişlemeden model genişlemez")
+
+**NEREDEN GELDİ:** 14 Ara analizi: TJK sitesi feed'de olmayan iki bilgi ailesi yayımlıyor. **B1 kontrolü**
+(kullanıcının Chrome'unda tek tek bakıldı, toplu çekim yok): `İdman İstatistikleri` — 1400…200 m ara
+dereceler, durum kodu (R/HR/ÇR, anlamı doğrulanmadı), idman tarihi/hipodromu/pisti/türü (Galop/Kenter/Sprint),
+idman jokeyi; "koşu tarihi" filtresi var; kayıt **Mart 2022'de VAR, Mart 2021'de YOK**. `Komiser Raporları`
+— hipodrom×gün PDF (`medya-cdn.tjk.org/raporftp/YarisBilgileri/...`), **14.03.2021'de VAR**; içerik: çıkan
+atlar + veteriner nedeni, jokey/antrenör/seyis değişiklikleri, koşu koşu anlatım (yarışı bırakma + muayene
+sonucu, topallık/rapor, starttan çıkmama, usulsüz kulvar değişikliği, disiplin). Serbest metin → ayrıştırma
+gerekir. **Düzeltme kaydı:** Claude önce "komiser raporu = sıkışma/geç çıkış kaydı" ve "robots.txt
+engelliyor" demişti; ikisi de yanlıştı (iki örnekte sıkışma türü not görülmedi; robots.txt yok, 400 dönüyor).
+
+> ## ⚖️ ÖN-KAYITLI ÖLÇÜT — sonuç görülmeden yazıldı ve git'e mühürlendi (14 Ara 2026)
+>
+> **TOPLAMA KURALLARI (canlı akışı korumak için):** (1) yalnız 22:30–10:30 · (2) istekler arası bekleme
+> (hız betikte sabit) · (3) üst üste hata → kendini durdurur + uyarır, tekrar denemez · (4) her dosya
+> BİR KEZ indirilir · (5) önce komiser PDF'leri, sonra idman · (6) canlı sistemin dosyalarına/görevlerine
+> dokunmaz, AYRI klasöre yazar (yeri Adım 1'de).
+>
+> **İKİNCİ MÜHÜR:** veri biçimi görüldükten sonra, **kazanma sütunlarına bakılmadan**, aday tanımları
+> yazılıp mühürlenir. Önceden bağlanan aileler — İDMAN: son galop derecesi (pist×mesafe ortalamasına göre) ·
+> son 30 günde galop sayısı · son galoptan koşuya gün · sprint var mı. KOMİSER: son koşuda yarışı bırakma ·
+> topallık/rapor · starttan çıkmama · rapordan dönüş. Nokta-anında kural: yalnız koşu gününden ÖNCE tarihli
+> idman ve rapor.
+>
+> **TEST:** M3 = M2 + Kol B özellikleri (#32 DÜŞTÜ ise M2 yerine M1). Bölümleme: eğitim 2022-2023 · harman
+> 2024 · TEST 2025-2026. Ölçü, istatistik ve eşikler #32 F-G ile AYNI (fark ≤ −0,0010 ve GA üst ucu < 0).
+>
+> **DURDURMA:** toplama 3 kez engellenirse kol KAPANIR. İdman kaydı koşu-at satırlarının %50'sinden azında
+> varsa → ileriye dönük toplama; **2.500 TEST koşusu** dolunca test.
+>
+> **BEKLENTİ (HİPOTEZ):** düşük-orta — galop Türk oyuncularca yaygın kullanılıyor (fiyatta olabilir), ama
+> projede hiç sınanmamış TEK bilgi sınıfı.
+
+
 ## ZAMANLI — takvime bağlı
 
 ### 4. Paper test karar noktası — 25 Eylül 2026 · **ÖLÇÜT YAZILDI (K142)** · **KOD MÜHÜRLENDİ (7 Eyl)** · **S3 DALI KULLANICI MUAFİYETİYLE GEÇERSİZ (K154)** · **ÖLÇÜLDÜ 12 Ara 2026 (K167): S1 SAĞLANDI**
