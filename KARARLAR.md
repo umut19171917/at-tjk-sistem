@@ -7604,3 +7604,59 @@ piyasa+AGF biraz çekingen (tau > 1), 2025-26'da değil; 2024'te fit edilen M0 z
 Adım 2 için: aynı 16 parametreyle, başka bir ön-kayıtlı biçimde (ör. ızgaranın dışında ceza) M1'i
 geçen bir model; yeni veri (#33 idman/komiser) ayrı koldur. H3 için: ileri veride (2026-12-14 sonrası)
 theta'nın GA'sının sıfırı içermesi ya da log-loss iyileşmesinin kaybolması.
+
+---
+
+## 2026-12-14 — K179: #33 (Kol B) toplama kuralı 1 DEĞİŞTİ + kaynak biçimi çözüldü + toplayıcı yazıldı (`kod/kolb_topla.py`)
+
+**K179 — Kural 1 sabit saatten ("yalnız 22:30–10:30") canlı sistemin kendi kaydına bağlandı: toplayıcı
+o günün `takip_log` satırı "gun bitti -> sonucla" yazıldıktan SONRA başlar (satır yoksa 22:30), ertesi
+sabah 10:15'te durur. Mühürlü bir ön-kayıt kuralının değişmesidir; gerekçesi veri, karar kullanıcının.**
+14 Ara 2026.
+
+Kullanıcı onayı: sunulan seçeneklerden "'Gün bitti'ye bağla". (Önce "22:30'u beklemeyelim, şimdi
+başlayalım" dedi; ardından "neden ısrarla 22:30–10:30?" diye sordu.)
+
+## (a) GEREKÇE (VERİ — `veri/takip_log.txt`)
+- **10:30** = canlı sistemin günün ilk işi ("guncelle basliyor"): 13 Ara 10:30:17 · 14 Ara 10:30:08.
+- **22:30** = en geç biten günü kapsayan sabit saat: "gun bitti -> sonucla" 12 Ara 22:16 · 13 Ara 18:46 ·
+  14 Ara 17:46. Bu satırdan sonraki geçişler "islenen 0, bekleyen 0, gun tamam" — iş yapmıyor.
+- Kuralın AMACI (canlı akış çalışırken aynı bağlantıyı TJK'ye yüklememek) yeni biçimde aynen korunur;
+  geç biten günlerde toplayıcı kendiliğinden bekler. Gece penceresi ~12 saatten ~16 saate çıkar.
+- **Claude'un hatası (kayda geçiyor):** "TJK Takip 22:31'e kadar geçiş yapıyor (K171)" dedi. Geçişler
+  sürüyor ama gün kapandıktan sonra iş yapmıyor; K171'deki 22:31 boş bir geçişti. Kuralın amacını değil
+  metnini savundu.
+
+## (b) KAYNAK BİÇİMİ (kullanıcının Chrome'unda, tarayıcı ölçeğinde ~45 istek, 18:25 sonrası = pencere içi)
+- **İdman:** `GET /TR/YarisSever/Query/Data/IdmanIstatistikleri?QueryParameter_IDMANTARIH=GG.AA.YYYY&Era=past&Sort=Id Desc`
+  ilk 50 satır; sonrakiler `.../DataRows/IdmanIstatistikleri?...&PageNumber=k` (k=1,2,…; son sayfadan
+  sonra HTTP 404). 11 Ara 2026: 477 kayıt, 10 istek, **477 tekil kayıt** (Id sıralamasıyla); "IDMANTARIH
+  Desc" sıralaması da 477 tekil ama sayfa başına ~10 sn. Sitede toplam **851.217** idman kaydı (~17.000 sayfa).
+  Satırlarda **at kodu YOK**; tek kimlik idman kaydının numarası (3 atta bizim at_kod ile tutmadı) →
+  eşleme at adı + ırk + cinsiyet + yaş ile (kesin tanım İKİNCİ MÜHÜR'de). 1 Mart 2021: kayıt yok.
+- **Komiser:** liste `.../Data/KomiserRaporlari` + `.../DataRows/KomiserRaporlari?PageNumber=k&Sort=Tarih DESC`
+  (50/sayfa, k=223'te 21 satır, k=224 → 404; toplam **11.171** rapor). PDF adresi
+  `medya-cdn.tjk.org/raporftp/YarisBilgileri/YYYY/YYYYAAGG<şehir no>.pdf` (Adana 1 · Bursa 4 · Şanlıurfa 6).
+- **Erişim:** tjk.org'a Claude'un Linux ortamından da bulut ortamından da bağlantı reddediliyor → toplayıcı
+  YALNIZ kullanıcının Windows bilgisayarında, canlı sistemle aynı bağlantıdan çalışabilir.
+
+## (c) TOPLAYICI — `kod/kolb_topla.py` (+ `kolb_topla.bat`, `kolb_gorev_kur.bat`)
+- Kural 1: yukarıdaki pencere; her istekten önce denetlenir (takip_log'u YALNIZ OKUR). Pencere mantığı
+  gerçek takip_log'una karşı 8 zamanda sınandı, 8/8 doğru.
+- Kural 2: iki istek arasında **3 sn** (Claude'un önerisi; kullanıcı süre tahminini gördü, itiraz etmedi).
+- Kural 3: üst üste 3 hata → durur + Telegram uyarısı (`telegram_at.gonder`, canlı sistemin kendi botu).
+  HTTP 403/429/503 ile duruş "ENGEL" sayılır; 3 engelde kol KAPANIR (#33 DURDURMA) ve betik bir daha
+  toplamaz. Bağlantı/zaman aşımı hatası durdurur ama engel sayılmaz (yorum).
+- Kural 4: PDF ve her idman sayfası (`.html.gz`) bir kez indirilir; gün bitince gün CSV'si yazılır.
+- Kural 5: önce komiser (liste → PDF, yeniden eskiye), sonra idman (dünden 2021-01-01'e doğru).
+- Kural 6: yalnız `veri/kolb/` (git dışı, `.gitignore`'a eklendi); kilit dosyası; atomik yazım.
+- **Sessiz bozulmaya karşı:** sitenin "Toplam N" sayısı ile ayrıştırılan satır sayısı tutmazsa gün
+  YAZILMAZ, toplayıcı durur ve uyarır. Ham HTML'de doğrulandı: 11 Ara "Toplam 477" + 50 `ATADI` hücresi;
+  1 Mar 2021 boş sayfa (Toplam yok, hücre yok).
+- Kaba süre (VERİ + tahmin): idman yanıtı ~1 sn + 3 sn bekleme → ~17.000 sayfa ≈ 19 saat; komiser
+  ~4.500 PDF ≈ 4 saat; toplam ~23 saat → ~16 saatlik pencerelerle ~2 gece.
+
+## (d) HENÜZ YAPILMADI
+Windows görevi ("TJK KolB Topla", 30 dk'da bir, pythonw) kurulmadı; kalıcı ayar olduğu için ayrı onay
+ister. İKİNCİ MÜHÜR (aday tanımları) veri biçimi indirilip görüldükten sonra, kazanma sütunlarına
+bakılmadan yazılacak.

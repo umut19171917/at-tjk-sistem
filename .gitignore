@@ -22,3 +22,6 @@ veri/takip_log.txt
 
 # Obsidian ayar klasoru (kisisel, kod degil)
 .obsidian/
+
+# Kol B (#33) toplanan ham veri: idman sayfalari + komiser PDF'leri (K179; git disi, buyuk)
+veri/kolb/
