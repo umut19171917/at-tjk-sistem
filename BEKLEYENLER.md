@@ -1371,7 +1371,7 @@ harfiyen sağlanmadı. **KARAR BEKLİYOR (kullanıcı):** H3 için para sorusunu
 Claude'un görüşü: açılmasın — etki −0,0010 eşiğinin 33'te biri; J'de eşik olmaması ön-kayıt kusuru
 (K178-d). #33'ün tabanı M1'dir.
 
-### 33. KOL B — İDMAN ve KOMİSER RAPORLARI (akışta OLMAYAN bilgi) · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)** · **KURAL 1 DEĞİŞTİ + TOPLAYICI YAZILDI (K179)** · görev kurulumu onay bekliyor
+### 33. KOL B — İDMAN ve KOMİSER RAPORLARI (akışta OLMAYAN bilgi) · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)** · **KURAL 1 DEĞİŞTİ + TOPLAYICI YAZILDI (K179)** · **ASKIDA (K180): tjk.org betiğe 504 dönüyor — KARAR BEKLİYOR**
 **Eklendi:** 2026-12-14 · **TETİK: PARALEL (toplama hemen; test #32'nin hükmünden sonra)** · **İlgili:** #32, K102, SISTEM §8 ("feed genişlemeden model genişlemez")
 
 **NEREDEN GELDİ:** 14 Ara analizi: TJK sitesi feed'de olmayan iki bilgi ailesi yayımlıyor. **B1 kontrolü**

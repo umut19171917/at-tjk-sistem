@@ -7660,3 +7660,39 @@ başlayalım" dedi; ardından "neden ısrarla 22:30–10:30?" diye sordu.)
 Windows görevi ("TJK KolB Topla", 30 dk'da bir, pythonw) kurulmadı; kalıcı ayar olduğu için ayrı onay
 ister. İKİNCİ MÜHÜR (aday tanımları) veri biçimi indirilip görüldükten sonra, kazanma sütunlarına
 bakılmadan yazılacak.
+
+---
+
+## 2026-12-14 — K180: #33 toplayıcı kuruldu ama tjk.org BETİĞE cevap vermiyor (504) — Kol B ASKIDA, karar kullanıcıda
+
+**K180 — "TJK KolB Topla" görevi kullanıcı onayıyla kuruldu ve çalıştı; tjk.org, Windows'taki Python
+betiğinin 4 isteğinin 4'üne ~50 sn bekletip HTTP 504 döndü. Aynı adres tarayıcıdan (çerezsiz, önbelleksiz)
+186 ms'de 200 dönüyor. Neden DOĞRULANMADI (HİPOTEZ: betik istemcilerine karşı bir filtre). Claude tarayıcı
+kılığına girmeyi (kimlik/User-Agent taklidi) ya da toplu çekimi tarayıcı otomasyonuyla yapmayı
+REDDETTİ: filtre bilinçliyse bu, sitenin engelini aşmak olur. Toplayıcı `durum.json` "askida" bayrağıyla
+durduruldu; görev her 30 dk'da uyanıp hemen çıkıyor.** 14 Ara 2026.
+
+## (a) NE OLDU (VERİ — `veri/kolb/kolb_log.txt`, `veri/kolb/tani_sinama_1.txt`)
+- Görev: kullanıcı onayı ("Evet, sen kur"); Claude bilgisayar kullanımıyla `kolb_gorev_kur.bat`'ı çalıştırdı.
+  İlk kurulumda görev "pilde başlama / pile geçince dur" ayarıyla geldi (laptop pilde, %72);
+  `kolb_gorev_ayar.bat` ile TJK Takip'in ayarına eşitlendi (pilde de çalışır).
+- 18:53:15 başladı → 18:54:05 komiser listesinin ilk isteği **504**. İlk sürümde 504'ten sonra betik
+  sessizce çöktü (dönen boş cevabı işlemeye çalıştı) → düzeltildi: hata olunca aynı adres geri çekilerek
+  (30 sn, 60 sn) yeniden denenir; 3 üst üste hatada durur, aynı pencerede tekrar denemez; beklenmeyen
+  hata günlüğe traceback olarak yazılır.
+- `--sinama`: 18:56:46, 18:58:06, 18:59:57 → üçü de 504 (her biri ~50 sn bekletme). Durdu.
+- Karşılaştırma: aynı adres Chrome'dan çerezsiz + önbelleksiz → 200, 186 ms, 50 PDF bağlantısı.
+- ebayi.tjk.org akışında (canlı sistemin kaynağı) idman alanı YOK (program JSON anahtarları tarandı).
+- Resmî bir TJK veri servisi arandı, bulunamadı (tek arama; yokluğu doğrulanmadı).
+
+## (b) HATA KAYDI
+- `getir` başarısız cevabı çağırana döndürüyordu, çağıran başarılı sanıyordu → pythonw altında sessiz
+  çöküş. **Kural:** ağ çağrısı yalnız başarılı cevap döndürür ya da açıkça durdurur; pythonw ile koşan her
+  betik beklenmeyen hatayı günlüğe yazar.
+- İlk görev pil ayarını denetlemeden kuruldu. **Kural:** yeni Windows görevi kurulurken güç ayarları
+  mevcut TJK görevleriyle karşılaştırılır.
+
+## (c) DURUM VE SEÇENEKLER (karar kullanıcının)
+Toplanan veri: 0. Engel sayacı 0/3 (504 "engel" sayılmıyor; yalnız 403/429/503). Görev kurulu ama
+toplayıcı ASKIDA. Görevi tamamen durdurmak: `kolb_gorev_durdur.bat`. Dürüst yollar: TJK'ye erişim/veri
+talebi yazmak ya da Kol B'yi beklemeye almak.

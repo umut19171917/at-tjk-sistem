@@ -23,6 +23,8 @@ KULLANIM (proje kökünden):
 """
 import argparse
 import csv
+import http.cookiejar
+import traceback
 import gzip
 import json
 import os
@@ -47,7 +49,9 @@ KOMISER_ILK = "/TR/YarisSever/Query/Data/KomiserRaporlari"
 KOMISER_SAYFA = "/TR/YarisSever/Query/DataRows/KomiserRaporlari"
 IDMAN_SIRA = "Id Desc"            # olculdu: tekil ve hizli; "IDMANTARIH Desc" ~10 sn/sayfa
 KOMISER_SIRA = "Tarih DESC"       # sayfalayici formundaki varsayilan (olculdu)
-HEADERS = {"User-Agent": "Mozilla/5.0 (kolb_topla.py veri arsivleme; kisisel arastirma)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (kolb_topla.py veri arsivleme; kisisel arastirma)",
+           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+           "Accept-Language": "tr-TR,tr;q=0.9"}
 
 BEKLE = 3.0
 HATA_ESIK = 3
@@ -130,15 +134,35 @@ def pencere_acik(simdi=None):
 
 
 # ------------------------------------- HTTP ----------------------------------------------
+def pencere_id(simdi=None):
+    """Bir gece penceresinin kimligi: sabah 10:15'ten onceyse onceki gun."""
+    simdi = simdi or datetime.now()
+    g = simdi.date() - timedelta(days=1) if simdi.time() < SABAH_DUR else simdi.date()
+    return g.isoformat()
+
+
 class Istemci:
     def __init__(self, yaz=True):
         self.ust_uste = 0
         self.son = 0.0
         self.istek = 0
         self.yaz = yaz
+        self.acici = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def getir(self, url, ajax=False, son_sayfa_404=False):
-        """(status, bytes). Kural 2 (bekleme), 3 (hata) ve 1 (pencere) burada uygulanir."""
+        """(200|404, bytes). Kural 1 (pencere), 2 (bekleme) ve 3 (hata) burada uygulanir.
+        Hata olursa ayni adres geri cekilerek (30 sn, 60 sn) yeniden denenir; ust uste HATA_ESIK
+        hatada Durdur. Cagirana yalniz basarili (200) ya da izinli 404 doner."""
+        while True:
+            kod, veri = self._bir_istek(url, ajax)
+            if kod == 200 or (kod == 404 and son_sayfa_404):
+                self.ust_uste = 0
+                return kod, veri
+            self._hata(kod, url)
+            time.sleep(BEKLE * 10 * self.ust_uste)
+
+    def _bir_istek(self, url, ajax):
         if not pencere_acik():
             raise Durdur("pencere kapandi")
         bos = BEKLE - (time.time() - self.son)
@@ -149,7 +173,7 @@ class Istemci:
             h["X-Requested-With"] = "XMLHttpRequest"
         kod, veri = None, None
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=90) as r:
+            with self.acici.open(urllib.request.Request(url, headers=h), timeout=90) as r:
                 kod, veri = r.status, r.read()
         except urllib.error.HTTPError as e:
             kod = e.code
@@ -157,9 +181,9 @@ class Istemci:
             kod = f"{type(e).__name__}"
         self.son = time.time()
         self.istek += 1
-        if kod == 200 or (kod == 404 and son_sayfa_404):
-            self.ust_uste = 0
-            return kod, veri
+        return kod, veri
+
+    def _hata(self, kod, url):
         self.ust_uste += 1
         logla(f"hata {kod} ({self.ust_uste}/{HATA_ESIK}) {url}")
         if self.ust_uste >= HATA_ESIK:
@@ -172,9 +196,10 @@ class Istemci:
                     if d["engel"] >= ENGEL_KAPAT:
                         d["kapali"] = True
                 durum_yaz(d)
+                d["hata_durus_penceresi"] = pencere_id()
+                durum_yaz(d)
                 uyar(f"{HATA_ESIK} hata ust uste (son: {kod}); {'ENGEL ' + str(d['engel']) + '/' + str(ENGEL_KAPAT) if engel else 'baglanti hatasi'}. Durdu; bu pencerede tekrar denemeyecek.")
             raise Durdur(f"ust uste hata, son {kod}")
-        return kod, veri
 
 
 # ------------------------------------ AYRISTIRMA -----------------------------------------
@@ -438,7 +463,8 @@ def durum_goster():
     gun = sum(1 for _ in IDMAN_DIR.rglob("*.csv")) if IDMAN_DIR.exists() else 0
     hedef_gun = (date.today() - timedelta(days=1) - ILK_GUN).days + 1
     print(f"komiser PDF: {pdf} · idman gunu: {gun}/{hedef_gun} · engel: {d.get('engel', 0)}/{ENGEL_KAPAT}"
-          f" · kol {'KAPALI' if d.get('kapali') else 'acik'} · pencere {'ACIK' if pencere_acik() else 'kapali'}")
+          f" · kol {'KAPALI' if d.get('kapali') else ('ASKIDA' if d.get('askida') else 'acik')}"
+          f" · pencere {'ACIK' if pencere_acik() else 'kapali'}")
 
 
 def main():
@@ -454,8 +480,13 @@ def main():
     if d.get("kapali"):
         print("Kol B KAPALI (toplama 3 kez engellendi; #33 DURDURMA). Toplanmaz.")
         return
+    if d.get("askida"):
+        print(f"Kol B ASKIDA: {d['askida']}. Toplanmaz.")   # kullanici karari bekleniyor
+        return
     if not pencere_acik():
         return
+    if d.get("hata_durus_penceresi") == pencere_id():
+        return                                    # kural 3: ayni pencerede tekrar denemez
     if not kilit_al():
         return
     ist = Istemci()
@@ -471,6 +502,12 @@ def main():
             uyar("toplama BITTI.")
     except Durdur as e:
         logla(f"durdu: {e} ({ist.istek} istek)")
+    except Exception:                             # noqa: BLE001  (pythonw sessiz -> log'a yaz)
+        logla("BEKLENMEYEN HATA:\n" + traceback.format_exc())
+        d = durum_oku()
+        d["hata_durus_penceresi"] = pencere_id()
+        durum_yaz(d)
+        uyar("beklenmeyen hata; bu pencerede tekrar denemeyecek (ayrinti kolb_log.txt).")
     finally:
         kilit_birak()
 
