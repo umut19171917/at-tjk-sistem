@@ -1273,7 +1273,7 @@ koda dokunulmamasını istedi. Canlı akışı etkilemiyor; yalnız bu ölçüm 
 YOK → yeniden üretilebilirlik (K150) için `kod/` altına eklenmesi önerilir. Parametreler ve
 tohumlar KARARLAR'da yazılı.
 
-### 32. ORTAK YENİDEN TEST — elenen ve hiç kullanılmayan parametreler, BİRLİKTE · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)** · **BETİK MÜHÜRLENDİ (K177)**
+### 32. ORTAK YENİDEN TEST — elenen ve hiç kullanılmayan parametreler, BİRLİKTE · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)** · **BETİK MÜHÜRLENDİ (K177)** · **ÖLÇÜLDÜ (K178): Adım 2 DÜŞTÜ · Adım 3 DÜŞTÜ · Adım 4 H3 harfiyen GEÇTİ (etki ihmal edilebilir) — H3 kararı KULLANICIDA**
 **Eklendi:** 2026-12-14 · **TETİK: SIRASI GELİNCE (Adım 1 veri hazırlığı → betik mühürü → ölçüm)** · **İlgili:** K32, K33, K102, K128, K129, K130, K174 · **Betik:** `kod/ortak_test.py` (Adım 1 sonunda, ölçmeden ÖNCE ayrıca mühürlenir)
 
 **NEREDEN GELDİ:** Kullanıcı (14 Ara 2026): *"insan bir Altılı oyuncusunun yok saymadığı ve kuponuna
@@ -1363,6 +1363,13 @@ izinsiz toplandı, engel yok) — yerine #33'teki toplama kuralları; (4) plan B
 fark 0) ve sonuç görülmeden mühürlendi. Ön-kayıtta açık kalan noktalar betiğin başında (Y1–Y11);
 "(K129 evreni)" ifadesi birebir değil (K177-c). TEST evreni 2.977 koşu. **Sıradaki:** Adım 2-4 ölçümü
 (`--olc --adim 2|3|4`, klasörün kopyasında).
+
+**ÖLÇÜLDÜ (K178, 14 Ara 2026):** Adım 2 fark +0,00048 [−0,00096 , +0,00194] → DÜŞTÜ · Adım 3 dört
+gruplamanın dördü düştü (gruplu sıcaklık TEST'i kötüleştiriyor) · Adım 4: H1 ve H2 düştü, **H3 (sınıf
+düşüren) harfiyen GEÇTİ**: theta +0,0874 GA [+0,0101 , +0,1657], TEST LL −0,00003. K koşulu bu yüzden
+harfiyen sağlanmadı. **KARAR BEKLİYOR (kullanıcı):** H3 için para sorusunun ön-kaydı açılsın mı?
+Claude'un görüşü: açılmasın — etki −0,0010 eşiğinin 33'te biri; J'de eşik olmaması ön-kayıt kusuru
+(K178-d). #33'ün tabanı M1'dir.
 
 ### 33. KOL B — İDMAN ve KOMİSER RAPORLARI (akışta OLMAYAN bilgi) · **ÖN-KAYIT MÜHÜRLENDİ (14 Ara 2026)**
 **Eklendi:** 2026-12-14 · **TETİK: PARALEL (toplama hemen; test #32'nin hükmünden sonra)** · **İlgili:** #32, K102, SISTEM §8 ("feed genişlemeden model genişlemez")

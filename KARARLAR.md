@@ -7536,3 +7536,71 @@ Adım 4'ün hızlı bootstrap'ı tek tek yeniden fit ile karşılaştırıldı: 
 ## (f) BU KARARI NE ÇÜRÜTÜR
 Mühürlü betiğin herhangi bir satırının, açıkça kayda geçirilmeden değişmesi. Ölçüm yalnız bu
 commit'teki `kod/ortak_test.py` ve md5'i aynı `katilim.csv` ile koşulur.
+
+---
+
+## 2026-12-14 — K178: #32 ölçüldü — Adım 2 DÜŞTÜ · Adım 3 DÜŞTÜ (4/4) · Adım 4'te H3 harfiyen GEÇTİ ama etkisi ihmal edilebilir
+
+**K178 — Elenen ve hiç kullanılmayan 16 parametre BİRLİKTE de piyasa+AGF'nin üstüne bilgi koymuyor
+(Adım 2 DÜŞTÜ; önceden yazılan beklenti doğrulandı). Koşu tipi sıcaklıkları dördü de düştü. Alt
+gruplardan yalnız H3 (sınıf düşüren at) ön-kayıtlı ölçütü harfiyen geçti: katsayı sıfırdan ayrılıyor
+ve TEST log-loss'u iyileşiyor — ama iyileşme koşu başına 0,00003 nat. K'nin durdurma koşulu bu yüzden
+HARFİYEN sağlanmadı; akış içi veri kolu formal olarak kapanmadı.** 14 Ara 2026.
+
+Mühürlü betik `kod/ortak_test.py` (K177, commit fab0268, md5 fc7cb454…), kopyada,
+`katilim.csv` md5 aynı. TEST 2.977 koşu (2025-01-01..2026-12-13), harman 2024 1.489 koşu.
+
+## (a) ADIM 2 — `--olc --adim 2`
+| | değer |
+|---|---|
+| F1 ceza seçimi (2023 bot1 LL) | λ=10 (1,8165) · harman 2024 LL 1,6286 |
+| F2 ceza seçimi (2023 bot1 LL) | λ=100 (1,8122; ızgaranın üst ucu) · harman 2024 LL 1,6283 → **F2 seçildi** |
+| katsayılar (2024) | M0 γ,δ = 0,488 · 0,616 · M1 α,γ,δ = 0,056 · 0,491 · 0,579 · M2 = 0,139 · 0,488 · 0,527 |
+| TEST log-loss | M0 1,6864 · M1 1,6866 · M2 1,6871 |
+| **BİRİNCİL fark LL(M2) − LL(M1)** | **+0,00048 · %95 GA [−0,00096 , +0,00194] → DÜŞTÜ** (GA üst ucu ≥ 0) |
+| betimleme LL(M2) − LL(M0) | +0,00061 · GA [−0,00158 , +0,00280] (paraya dönme kaba eşiği −0,05) |
+
+GenişBot1'de en çok ağırlık alan adaylar (betimleme, hüküm üretmez): sinif_degisim_z 0,165 ·
+apranti_z 0,153 · kilo_degisim_z 0,146 · gec_cikis_z 0,138 · jokey_antrenor_365g_z 0,123 ·
+baba_zemin_z 0,119 · mesafe_degisim_z 0,110 — hepsi mevcut 17'nin ilk sekizinden küçük.
+
+## (b) ADIM 3 — `--olc --adim 3` (Bonferroni %98,75)
+| gruplama | tau (2021-24) | TEST fark | GA | hüküm |
+|---|---|---|---|---|
+| sınıf ailesi | Handikap 1,073 · KV+G+diğer 0,988 · Maiden 1,047 · Şartlı+Satış 1,033 | +0,00247 | [+0,00077 , +0,00433] | düştü |
+| saha | 9-11 1,056 · ≤8 1,036 · ≥12 1,010 | +0,00202 | [+0,00050 , +0,00357] | düştü |
+| mesafe | 1500-1900 1,027 · ≤1400 1,047 · ≥2000 1,034 | +0,00202 | [+0,00058 , +0,00344] | düştü |
+| pist durumu (2.970 koşu) | normal 1,040 · normal dışı 1,011 | +0,00181 | [+0,00047 , +0,00317] | düştü |
+
+Dördünde de gruplu sıcaklık TEST'i anlamlı biçimde KÖTÜLEŞTİRİYOR. Betimleme: tek genel tau
+(1,035-1,038) de aynı yönde; gruplu − genel farkı +0,00011..+0,00061. Okuma (VERİ): 2021-24'te
+piyasa+AGF biraz çekingen (tau > 1), 2025-26'da değil; 2024'te fit edilen M0 zaten doğru ayarda.
+
+## (c) ADIM 4 — `--olc --adim 4` (Bonferroni %98,33)
+| alt grup | theta (2021-24) | GA | TEST LL M0 → terimli | hüküm |
+|---|---|---|---|---|
+| H1 son koşusunda startta ≥2 boy kaybeden | −0,1667 | [−0,3326 , −0,0098] | 1,68645 → 1,68735 (+0,00090) | düştü (LL kötüleşti) |
+| H2 ilk koşu / zemine ilk çıkış × baba | +0,1144 | [−0,0176 , +0,2440] | 1,68645 → 1,68639 (−0,00006) | düştü (GA sıfırı içeriyor) |
+| **H3 sınıf düşüren** | **+0,0874** | **[+0,0101 , +0,1657]** | **1,68645 → 1,68642 (−0,00003)** | **GEÇTİ (harfiyen)** |
+
+## (d) HÜKÜM VE K / M
+- **Adım 2 DÜŞTÜ** → "akış içi parametreleri yanlış daraltmadık" hükmü. Kullanıcının 14 Ara sorusunun
+  ("tek tek test edip atmak çerçeveyi daraltmış olabilir mi?") cevabı: bu 16 parametre için HAYIR —
+  birlikte, doğrusal olmayan biçimde ve cezalı da sınandılar; mevcut bot1'in (M1) ötesine geçmediler.
+- **Adım 3 DÜŞTÜ** (4/4).
+- **Adım 4: H3 GEÇTİ.** Bu yüzden K'nin "üçü de düşerse kol KAPANIR" koşulu HARFİYEN sağlanmadı.
+  M gereği bu canlı para demek değildir; yalnız para sorusunun ön-kaydını AÇABİLİR. Açılıp
+  açılmayacağı KULLANICI kararıdır (BEKLEYENLER #32).
+- **Ön-kayıt kusuru (açıkça kayda geçiyor):** J'de, F/G ve I'dakinin aksine, en küçük etki eşiği
+  (−0,0010) YOKTU. H3'ün iyileşmesi (−0,00003) o eşiğin 33'te biri, paraya dönme kaba eşiğinin (−0,05)
+  ~1.700'de biri. Kusur ölçütü yazan tarafa (Claude) aittir; hüküm ölçütün metnine göre verildi,
+  sonradan düzeltilmedi.
+- **#33'e etkisi:** #32 DÜŞTÜ olduğu için Kol B'nin testinde taban M1'dir (M3 = M1 + Kol B).
+- **Betimleme (hüküm üretmez):** TEST'te M1 (bot1'li) M0'dan (yalnız kapanış + AGF) 0,0002 kötü;
+  2024 katsayısı alpha = 0,056. K129'un "AGF bot1'i gereksiz kılıyor" bulgusu yeni bölümlemede de
+  aynı yönde.
+
+## (e) BU KARARI NE ÇÜRÜTÜR
+Adım 2 için: aynı 16 parametreyle, başka bir ön-kayıtlı biçimde (ör. ızgaranın dışında ceza) M1'i
+geçen bir model; yeni veri (#33 idman/komiser) ayrı koldur. H3 için: ileri veride (2026-12-14 sonrası)
+theta'nın GA'sının sıfırı içermesi ya da log-loss iyileşmesinin kaybolması.
