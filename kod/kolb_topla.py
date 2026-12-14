@@ -270,6 +270,11 @@ def komiser_liste(ist):
             break
         satirlar.extend(yeni)
         p += 1
+    tekil = len({s["PDF"] for s in satirlar})
+    beklenen = int(toplam.replace(".", "")) if toplam.replace(".", "").isdigit() else None
+    if not tekil or (beklenen and tekil < 0.95 * beklenen):
+        uyar(f"komiser listesi tutarsiz (site {toplam}, tekil {tekil}). Liste yazilmadi; durdu.")
+        raise Durdur("komiser listesi tutarsiz")
     alanlar = sorted({k for s in satirlar for k in s})
     CIKTI.mkdir(parents=True, exist_ok=True)
     tmp = LISTE.with_suffix(".tmp")
