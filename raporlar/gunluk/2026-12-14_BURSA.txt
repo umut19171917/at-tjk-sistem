@@ -1,0 +1,114 @@
+
+[14:00 tetik]  BURSA  KOSU 1 (yaris 14:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  1  14:00  1200m  3 ve Yukarı İngilizler  (8 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    5 SANDUHAN                 25.3      44.8   41.9    -     1.65  F
+    4 TOULAYNA                  7.8      13.1   15.2    -     4.55  
+    2 AL SAROUT                10.5      11.6   12.3    -     5.60  
+    7 FIT AS A FIDDLE          22.2      11.1    9.8    -     7.05  >>CANLI
+    6 SHYRKOS                  20.9       8.1    7.1    -     9.70  >>CANLI
+    1 WOODLAND CRY              6.1       6.2    7.2    -     9.55  
+    3 MODİGLİANİ                3.7       3.1    3.9    -    17.55  
+    8 DEBESE                    3.4       2.0    2.6    -    27.05  
+
+[14:30 tetik]  BURSA  KOSU 2 (yaris 14:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  2  14:30  1400m  4 Yaşlı Araplar  (10 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    8 YAĞIZ TURBO              17.0      21.4   20.2   18.6   3.45  F
+    4 GÜRHANZADE               19.7      18.2   16.6   19.2   4.20  
+    1 AYCASA                   11.3      14.5   14.5    9.5   4.80  
+    7 SAKALLI BABAM            24.4      12.9   11.1   10.7   6.25  >>CANLI
+    9 KİM TUTAR SENİ            7.9       9.5   10.0   12.4   6.95  
+    6 OĞLUM KUTAY               3.2       9.2   11.4   14.7   6.10  
+    5 HEP BİRLİKTE              5.2       6.7    7.5    8.5   9.25  
+    2 RÜZGARIN ŞAHI             6.1       3.4    3.6    3.0  19.35  
+    3 GÖKTÜRK BEY               2.7       2.7    3.3    2.3  20.85  
+   10 DÜMENKIZ                  2.4       1.4    1.7    1.0  40.55  
+
+[15:00 tetik]  BURSA  KOSU 3 (yaris 15:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  3  15:00  1300m  4 ve Yukarı Araplar  (14 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+   13 ZENG                      5.8      13.0   13.8   11.5   4.65  F
+    5 OĞUL ÇINAR               12.7      12.5   11.4   17.0   5.60  
+    6 CEBELTUNA                21.3      12.4   10.2   13.0   6.25  >>CANLI
+    3 JALELA                    5.8      10.5   10.9   11.5   5.85  
+   11 BERTUĞHAN                 7.7       8.6    8.5    4.8   7.55  
+    2 AYDINEFESİ                6.1       8.0    8.3    4.4   7.75  
+    4 BARBUDA                   4.6       7.7    8.3    7.7   7.75  
+   14 İLBERK HAN                2.7       6.1    7.2    8.9   8.85  
+    1 AVCI OĞLUM                8.3       6.0    5.7    5.0  11.15  
+    8 MELİHTAY                  9.8       5.1    4.7    6.0  13.60  
+    7 GÜROBASI                  3.5       3.5    3.8    4.9  16.75  
+    9 ALSAKİB                   7.9       3.4    3.2    2.7  19.85  
+   10 EL FURAT                  2.5       1.8    2.0    1.5  31.55  
+   12 GÜLDANİYE                 1.3       1.4    1.8    1.1  35.60  
+
+[15:30 tetik]  BURSA  KOSU 4 (yaris 15:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  4  15:30  1200m  2 Yaşlı İngilizler  (11 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 SHADOW GENIUS            35.6      31.7   25.0   35.0   2.45  F
+    6 HORSE OF TIME            11.6      20.4   20.7   24.1   2.95  
+    5 EZ ÇEKVARIM               8.1      10.4   11.1   15.8   5.50  
+    1 SANGARYAN                 5.9      10.4   12.0    6.0   5.10  
+    3 ADRASTOS                  3.5       9.2   12.0    4.5   5.10  
+    8 MIGELI GIO                4.4       5.1    6.1    4.5  10.05  
+    7 LIVES IN THE SKY          7.3       4.7    4.8    3.8  12.70  
+    9 TRUST MY POWER           14.3       4.4    3.8    3.2  15.90  >>CANLI
+   10 GOLD LUPER                5.6       1.9    2.0    0.6  30.30  
+   11 LUCIELE                   2.5       0.9    1.2    0.2  53.10  
+   12 WINDS SOUND               1.2       0.9    1.3    0.3  48.65  
+
+[16:00 tetik]  BURSA  KOSU 5 (yaris 16:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  5  16:00  1900m  3 ve Yukarı İngilizler  (8 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    2 DRECARİ                  25.2      43.6   40.9   60.2   1.70  F
+    7 GONE WITH STORM          23.4      14.3   12.6    9.1   5.50  >>CANLI
+    4 MONUMENTAL                8.2      13.9   16.0    9.2   4.35  
+    5 ALPS FIRE                 9.3      10.2   11.1    8.1   6.25  
+    3 RICARDO                  17.1       7.6    7.0    6.1   9.90  >>CANLI
+    1 RACING RAPTURE            4.1       4.4    5.5    3.2  12.55  
+    8 EMEĞİN KARŞILIĞI          6.3       4.0    4.5    2.8  15.30  
+    6 MY CHAKRA                 6.3       2.1    2.2    1.3  31.10  
+
+[16:30 tetik]  BURSA  KOSU 6 (yaris 16:30)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  6  16:30  1200m  2 Yaşlı İngilizler  (11 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+   10 HOLD ON TO LIFE          22.2      25.1   22.5   29.0   3.10  F
+    5 INVINCIBLE STAR          15.1      22.6   22.1   27.3   3.15  
+    4 FLOKI                    14.8      17.4   16.8   20.3   4.15  
+    8 TIME TO VICTORY           6.7       9.4   10.6    6.0   6.55  
+    7 TALLIN                   12.3       7.6    7.3    6.8   9.60  >>CANLI
+    2 BABA PATRON               4.6       4.6    5.5    3.7  12.70  
+    9 TORANAGA                  4.7       3.9    4.5    1.8  15.40  
+    6 STEPS OF STEPS           10.3       3.5    3.3    2.0  21.00  >>CANLI
+   11 AVŞALI CEREN              4.5       2.4    2.8    1.2  25.20  
+    3 BAYHAKAN                  2.1       1.9    2.6    1.5  26.70  
+    1 ALBORA KHAN               2.6       1.6    2.1    0.3  33.30  
+
+[17:00 tetik]  BURSA  KOSU 7 (yaris 17:00)  [Ingiliz: a=+0.24 g=+0.94 | Arap: a=+0.18 g=+0.96]
+
+KOSU  7  17:00  1400m  3 Yaşlı Araplar  (17 at)
+   no at                      Bot1% AGF%(sis)  kamu%   AGF%   oran  iz
+    3 ARDENSOY                 19.7      31.2   27.4   33.0   2.40  F
+    2 GÜMBÜR BABA              10.4      12.4   11.8   15.8   5.55  
+    5 KOÇİNOĞLU                18.9       9.5    8.0   10.7   8.20  >>CANLI
+   15 ERYÜREKLİ                 1.4       6.2    8.3    7.1   7.90  
+    1 ŞÖHRET HANIM              8.1       5.4    5.2    6.3  12.60  
+   13 MESTAN                    4.3       5.2    5.6    5.1  11.65  
+    6 DİNAMİKO                  8.8       4.9    4.6    3.3  14.15  
+    8 GOZEYOĞLU                 3.1       4.4    5.0    4.6  13.10  
+   16 DELİNİN GÜCÜ              1.4       4.3    5.6    0.4  11.65  
+    7 PRENSES BERRİN            4.9       4.1    4.3    4.1  15.35  
+    9 PERGA                     4.1       4.0    4.3    3.1  15.30  
+    4 HIZ BEYİM                 3.4       2.1    2.3    2.4  28.40  
+   11 KÜÇÜK HASO                2.1       2.0    2.4    1.2  26.90  
+   10 DOSTBAŞAR                 3.9       2.0    2.1    1.8  30.85  
+   12 MANGAL DAĞI               2.7       0.8    0.9    0.4  72.05  
+   17 KALEMEYDAN                0.8       0.8    1.1    0.3  58.55  
+   14 HİFA GÜZELİ               2.0       0.6    0.7    0.3  89.70  
