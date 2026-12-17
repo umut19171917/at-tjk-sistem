@@ -247,6 +247,8 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
     if yeni_a_satir:
         ani_yeni = pd.concat([ani, pd.DataFrame(yeni_a_satir)], ignore_index=True)
         _atomik_csv(ani_yeni, ANI_YOL, KOL_ANI)
+    if yeni_k_satir:
+        pa.html_yaz()
     for pist, seq, sinif, sf_say, kuponlar in kurulan_mesajlar:
         pa.telegram_kurulum_gonder(tarih, pist, seq, sinif, kuponlar)
         logla(f"altili kuruldu: {tarih} {pist} {seq}. Altili [Sinif {sinif}, sf={sf_say}] ({len(kuponlar)} kupon)")
