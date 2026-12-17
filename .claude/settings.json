@@ -14,7 +14,10 @@
       "Bash(.venv/Scripts/python.exe kod/altili_olasilik.py)",
       "Bash(.venv/Scripts/python.exe -m py_compile kod/altili_backtest.py)",
       "Bash(.venv/Scripts/python.exe kod/altili_backtest.py)",
-      "PowerShell(Get-ScheduledTask -TaskName 'TJK Bekci')"
+      "PowerShell(Get-ScheduledTask -TaskName 'TJK Bekci')",
+      "Bash(git status *)",
+      "Bash(grep -iE \"^\\\\+.*\\(token|api[_-]?key|password|passwd|secret|bearer|kurtulusumut|@gmail|iban|TR[0-9]{24}|chat_id|bot[0-9]{8,}:\\)\")",
+      "Bash(git check-ignore *)"
     ]
   }
 }

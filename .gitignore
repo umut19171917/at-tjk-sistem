@@ -25,3 +25,10 @@ veri/takip_log.txt
 
 # Kol B (#33) toplanan ham veri: idman sayfalari + komiser PDF'leri (K179; git disi, buyuk)
 veri/kolb/
+
+# v2 buyuk onbellekler ve gizli/canli dosyalar
+v2/veri/faz0_ham_cache.pkl
+v2/veri/v2_arsiv.pkl.gz
+v2/veri/telegram_config.json
+v2/veri/takip.kilit
+v2/veri/takip_log.txt

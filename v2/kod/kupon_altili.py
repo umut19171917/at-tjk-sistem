@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+"""
+kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 2 Rasyonel Kol.
+Kollar:
+  - rasyonel_900  : 900 kombo (~1.125 TL)
+  - rasyonel_1800 : 1.800 kombo (~2.250 TL)
+"""
+import numpy as np
+
+A_ESIK = 2   # Sinif A icin gereken sahte-favori ayak sayisi (devir varsa zaten A)
+KOL_SIRASI = ("rasyonel_900", "rasyonel_1800")
+
+
+def ekuri_gruplari_df(g):
+    """Ayak DataFrame'inden ekuri gruplarini ([{no, no}, ...]) cikarir."""
+    if "ekuri" not in g.columns:
+        return []
+    grp = {}
+    for _, r in g.iterrows():
+        e = str(r.get("ekuri") or "").strip()
+        if e and e.lower() not in ("false", "0", "none", "nan"):
+            try:
+                no = int(r["no"])
+                grp.setdefault(e, set()).add(no)
+            except (ValueError, TypeError):
+                continue
+    return [v for v in grp.values() if len(v) >= 2]
+
+
+def _ekuri_temizle_ayak(ayak_kayitlari, ek_grp):
+    """
+    ayak_kayitlari: [(no, p_v2, agf_p, zengin_bot1), ...]
+    Ayni ekuriden yalniz en yuksek p_v2 olan kalir.
+    """
+    if not ek_grp:
+        return ayak_kayitlari
+    p_map = {n: p for n, p, _, _ in ayak_kayitlari}
+    cikar = set()
+    for gr in ek_grp:
+        mevcut = [n for n in gr if n in p_map]
+        if len(mevcut) >= 2:
+            tut = max(mevcut, key=lambda n: p_map[n])
+            for n in mevcut:
+                if n != tut:
+                    cikar.add(n)
+    return [x for x in ayak_kayitlari if x[0] not in cikar]
+
+
+def acgozlu_dagit(puan_listeleri, max_kombo):
+    """
+    puan_listeleri: 6 ayak icin [(no, puan), ...]
+    Log-uzayinda sirt cantasi dagitimi (isabet-maksimize).
+    """
+    sir = [sorted(lst, key=lambda x: -x[1]) for lst in puan_listeleri]
+    k = [1] * 6
+    while True:
+        cur = 1
+        for x in k:
+            cur *= x
+        best_i, best_r = None, -1.0
+        for i in range(6):
+            if k[i] >= len(sir[i]):
+                continue
+            if (cur // k[i]) * (k[i] + 1) > max_kombo:
+                continue
+            p_next = max(sir[i][k[i]][1], 1e-12)
+            P_i = max(sum(x[1] for x in sir[i][:k[i]]), 1e-12)
+            gain = np.log(1.0 + p_next / P_i)
+            cost = np.log((k[i] + 1) / k[i])
+            r = gain / cost
+            if r > best_r:
+                best_r, best_i = r, i
+        if best_i is None:
+            break
+        k[best_i] += 1
+    return [sorted([no for no, _ in sir[i][:k[i]]]) for i in range(6)]
+
+
+def bulten_derecelendir(ayak_listeleri, devir_tl=0.0):
+    """
+    ayak_listeleri: 6 ayak icin ekurisi temizlenmis [(no, p_v2, agf_p, zengin_bot1), ...]
+    Doner: (sinif: 'A'|'B'|'C', sahte_fav_ayaklar: [(ayak_idx, fav_no, fark), ...])
+    """
+    sahte_fav = []
+    saglam_fav = 0
+    for i, ad in enumerate(ayak_listeleri):
+        if not ad:
+            continue
+        by_agf = max(ad, key=lambda x: x[2])
+        fav_no, fav_p, fav_agf, fav_zb = by_agf
+        fark = fav_agf - fav_zb
+        if fav_agf >= 0.30 and fark >= 0.10:
+            sahte_fav.append((i, fav_no, fark))
+        elif fav_agf >= 0.35 and fav_p >= 0.32:
+            saglam_fav += 1
+
+    sahte_fav.sort(key=lambda x: -x[2])
+    if devir_tl > 0 or len(sahte_fav) >= A_ESIK:
+        sinif = "A"
+    elif len(sahte_fav) == 0 and saglam_fav >= 2:
+        sinif = "C"
+    else:
+        sinif = "B"
+    return sinif, sahte_fav
+
+
+def kuponlari_kur(ayak_ham_listeleri, ekuri_listeleri, birim_tl, devir_tl=0.0):
+    """
+    ayak_ham_listeleri: 6 ayak icin [(no, p_v2, agf_p, zengin_bot1), ...]
+    Doner: (sinif, sahte_fav, kuponlar)
+      kuponlar: list of dict(kol, parca, secimler=[list_of_no x 6], kombo, bedel_tl)
+    """
+    temiz = [_ekuri_temizle_ayak(ad, ekuri_listeleri[i]) for i, ad in enumerate(ayak_ham_listeleri)]
+    sinif, sahte_fav = bulten_derecelendir(temiz, devir_tl=devir_tl)
+    puan_v2 = [[(n, p) for n, p, _, _ in ad] for ad in temiz]
+
+    cikti = []
+
+    # 1) rasyonel_900: 900 kombo (~1.125 TL)
+    sec_9 = acgozlu_dagit(puan_v2, 900)
+    kom_9 = int(np.prod([len(s) for s in sec_9]))
+    cikti.append({
+        "kol": "rasyonel_900", "parca": 1, "secimler": sec_9,
+        "kombo": kom_9, "bedel_tl": round(kom_9 * birim_tl, 2),
+    })
+
+    # 2) rasyonel_1800: 1.800 kombo (~2.250 TL)
+    sec_18 = acgozlu_dagit(puan_v2, 1800)
+    kom_18 = int(np.prod([len(s) for s in sec_18]))
+    cikti.append({
+        "kol": "rasyonel_1800", "parca": 1, "secimler": sec_18,
+        "kombo": kom_18, "bedel_tl": round(kom_18 * birim_tl, 2),
+    })
+
+    return sinif, sahte_fav, cikti
