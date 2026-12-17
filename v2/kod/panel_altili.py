@@ -153,7 +153,7 @@ def telegram_sonuc_gonder(tarih, pist, seq, tem_tl, kup_df, tem_df):
 
 
 def html_yaz():
-    kup_df = pd.read_csv(KUPON_YOL, low_memory=False) if KUPON_YOL.exists() else pd.DataFrame()
+    kup_df = pd.read_csv(KUPON_YOL, low_memory=False, dtype={"kazanan": str, "sonuclandi": str, "secim": str}) if KUPON_YOL.exists() else pd.DataFrame()
     tem_df = pd.read_csv(TEM_YOL, low_memory=False) if TEM_YOL.exists() else pd.DataFrame()
     toplamlar, olaylar = _ozet_hesapla(kup_df, tem_df)
 
@@ -200,7 +200,10 @@ def html_yaz():
                 for _, r in gp.iterrows():
                     sec = html.escape(str(r["secim"]))
                     tut = pd.to_numeric(r["tuttu"], errors="coerce")
-                    kaz = html.escape(str(r["kazanan"]) if pd.notna(r["kazanan"]) and str(r["kazanan"]) else "…")
+                    k_val = str(r["kazanan"]).strip() if pd.notna(r["kazanan"]) else ""
+                    if k_val.endswith(".0"):
+                        k_val = k_val[:-2]
+                    kaz = html.escape(k_val if k_val and k_val != "nan" else "…")
                     if pd.isna(tut):
                         c = "wait"
                     elif int(tut) == 1:

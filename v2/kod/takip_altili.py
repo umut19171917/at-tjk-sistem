@@ -81,6 +81,9 @@ def _oku_csv(yol, kolonlar):
         for c in kolonlar:
             if c not in df.columns:
                 df[c] = np.nan
+        for c in ("kazanan", "sonuclandi", "secim"):
+            if c in df.columns:
+                df[c] = df[c].astype(object)
         return df
     return pd.DataFrame(columns=kolonlar)
 
@@ -259,6 +262,8 @@ def sonuclandir_gecisi():
     kup = _oku_csv(KUPON_YOL, KOL_KUPON)
     if kup.empty:
         return 0
+    kup["kazanan"] = kup["kazanan"].astype(object)
+    kup["sonuclandi"] = kup["sonuclandi"].astype(object)
     tem = _oku_csv(TEM_YOL, KOL_TEM)
     simdi = va.tr_simdi()
     kup["tuttu"] = pd.to_numeric(kup["tuttu"], errors="coerce")
