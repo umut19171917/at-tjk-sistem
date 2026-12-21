@@ -33,10 +33,11 @@ TEM_YOL = va.V2_VERI / "altili_temettu.csv"
 TG_CFG_V2 = va.V2_VERI / "telegram_config.json"
 TG_CFG_V1 = va.V2_KOK.parent / "kod" / "telegram_config.json"
 
-KOL_SIRASI = ("rasyonel_900", "rasyonel_1800")
+KOL_SIRASI = ("rasyonel_900", "rasyonel_1800", "rasyonel_1800_taban")
 KOL_ADLARI = {
     "rasyonel_900": "Rasyonel 900 (~1.125 TL)",
     "rasyonel_1800": "Rasyonel 1800 (~2.250 TL)",
+    "rasyonel_1800_taban": "Rasyonel 1800 Taban-900 (~2.250 TL)",
 }
 
 

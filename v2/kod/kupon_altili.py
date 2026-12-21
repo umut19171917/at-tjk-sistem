@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 2 Rasyonel Kol.
+kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 3 Rasyonel Kol.
 Kollar:
-  - rasyonel_900  : 900 kombo (~1.125 TL)
-  - rasyonel_1800 : 1.800 kombo (~2.250 TL)
+  - rasyonel_900        : 900 kombo (~1.125 TL)
+  - rasyonel_1800       : 1.800 kombo (~2.250 TL) bagimsiz acgozlu
+  - rasyonel_1800_taban : 900'un atlarini taban alip 1.800 komboya tamamlayan kapsayici kol
 """
 import numpy as np
 
 A_ESIK = 2   # Sinif A icin gereken sahte-favori ayak sayisi (devir varsa zaten A)
-KOL_SIRASI = ("rasyonel_900", "rasyonel_1800")
+KOL_SIRASI = ("rasyonel_900", "rasyonel_1800", "rasyonel_1800_taban")
 
 
 def ekuri_gruplari_df(g):
@@ -46,13 +47,17 @@ def _ekuri_temizle_ayak(ayak_kayitlari, ek_grp):
     return [x for x in ayak_kayitlari if x[0] not in cikar]
 
 
-def acgozlu_dagit(puan_listeleri, max_kombo):
+def acgozlu_dagit(puan_listeleri, max_kombo, baslangic_k=None):
     """
     puan_listeleri: 6 ayak icin [(no, puan), ...]
     Log-uzayinda sirt cantasi dagitimi (isabet-maksimize).
+    baslangic_k verilirse o ayak sayilarindan baslayip max_kombo'ya kadar buyutur.
     """
     sir = [sorted(lst, key=lambda x: -x[1]) for lst in puan_listeleri]
-    k = [1] * 6
+    if baslangic_k is None:
+        k = [1] * 6
+    else:
+        k = [min(max(1, int(baslangic_k[i])), max(1, len(sir[i]))) for i in range(6)]
     while True:
         cur = 1
         for x in k:
@@ -130,6 +135,14 @@ def kuponlari_kur(ayak_ham_listeleri, ekuri_listeleri, birim_tl, devir_tl=0.0):
     cikti.append({
         "kol": "rasyonel_1800", "parca": 1, "secimler": sec_18,
         "kombo": kom_18, "bedel_tl": round(kom_18 * birim_tl, 2),
+    })
+
+    # 3) rasyonel_1800_taban: 900'un atlarini taban alip 1.800 komboya tamamlar (1800_taban >= 900)
+    sec_18t = acgozlu_dagit(puan_v2, 1800, baslangic_k=[len(s) for s in sec_9])
+    kom_18t = int(np.prod([len(s) for s in sec_18t]))
+    cikti.append({
+        "kol": "rasyonel_1800_taban", "parca": 1, "secimler": sec_18t,
+        "kombo": kom_18t, "bedel_tl": round(kom_18t * birim_tl, 2),
     })
 
     return sinif, sahte_fav, cikti

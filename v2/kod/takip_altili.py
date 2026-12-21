@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import veri_altili as va    # noqa: E402
 import model_altili as ma   # noqa: E402
 import kupon_altili as ka   # noqa: E402
+import misli_golge as mg    # noqa: E402
 import panel_altili as pa   # noqa: E402
 
 KUPON_YOL = va.V2_VERI / "altili_kupon.csv"
@@ -128,6 +129,7 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
 
     yeni_k_satir, yeni_a_satir = [], []
     kurulan_mesajlar = []
+    golge_isler = []
 
     for pist in pistler:
         po = va.program_cek(pist, ymd)
@@ -183,6 +185,7 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
 
         for seq, pencere, ilk_saat, _ in vadesi_gelen:
             ayak_ham, ek_list, ayak_meta, eksik = [], [], [], False
+            golge_atlar = []
             for ai, k in enumerate(pencere):
                 kno = va._as_int(k.get("RACENO") or k.get("NO"))
                 rk = va._as_int(k.get("KOD"))
@@ -210,6 +213,12 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
                         "kamu": round(float(r["kamu"]), 5) if pd.notna(r["kamu"]) else np.nan,
                         "oran": r.get("ganyan_muhtemel"),
                     })
+                    golge_atlar.append({
+                        "ayak": ai + 1, "kosu_no": kno, "race_kod": rk,
+                        "dk_kala": dk_k, "no": int(r["no"]),
+                        "at_kod": va._as_int(r.get("at_kod")),
+                        "at_ad": r.get("at_ad"),
+                    })
                 ayak_ham.append(sat)
                 ayak_meta.append({"kosu_no": kno, "race_kod": rk, "saat": str(k.get("SAAT", "")).strip()})
 
@@ -232,16 +241,20 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
                         "kazanan": "", "tuttu": np.nan, "sonuclandi": "",
                     })
             kurulan_mesajlar.append((pist, seq, sinif, sf_say, kuponlar))
+            golge_isler.append((ts, pist, seq, golge_atlar))
 
     if test_modu:
         print(f"\n=== KURU KOSUM SONUCU ({tarih}) ===")
         if not kurulan_mesajlar:
             print("Bugun izinli pistlerde Altili penceresi bulunamadi.")
-        for pist, seq, sinif, sf_say, kuponlar in kurulan_mesajlar:
+        for idx, (pist, seq, sinif, sf_say, kuponlar) in enumerate(kurulan_mesajlar):
             print(f"\n{pist} {seq}. Altili [Sinif {sinif} · sahte_fav={sf_say}]:")
             for kp in kuponlar:
                 sat = " / ".join(",".join(str(x) for x in s) for s in kp["secimler"])
                 print(f"  {kp['kol']} (P{kp['parca']}): {sat}  [{kp['kombo']} kombo · {kp['bedel_tl']:,.2f} TL]")
+            ts_g, pst_g, seq_g, g_atlar = golge_isler[idx]
+            n_sat, n_fob, n_gal = mg.golge_topla_ve_yaz(ts_g, tarih, pst_g, seq_g, g_atlar, test_modu=True)
+            print(f"  [Misli Golge Test] {n_sat} satir, FOB={n_fob}, Galop={n_gal}")
         return len(kurulan_mesajlar)
 
     if yeni_k_satir:
@@ -255,6 +268,13 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
     for pist, seq, sinif, sf_say, kuponlar in kurulan_mesajlar:
         pa.telegram_kurulum_gonder(tarih, pist, seq, sinif, kuponlar)
         logla(f"altili kuruldu: {tarih} {pist} {seq}. Altili [Sinif {sinif}, sf={sf_say}] ({len(kuponlar)} kupon)")
+    # Misli golge kaydi (fail-safe; kupon/panel/telegram tamamlandiktan sonra)
+    for ts_g, pst_g, seq_g, g_atlar in golge_isler:
+        try:
+            n_sat, n_fob, n_gal = mg.golge_topla_ve_yaz(ts_g, tarih, pst_g, seq_g, g_atlar, test_modu=False)
+            logla(f"misli golge: {tarih} {pst_g} {seq_g}. Altili ({n_sat} at, fob={n_fob}, galop={n_gal})")
+        except Exception as e:
+            logla(f"misli golge uyarisi: {type(e).__name__}: {e}")
     return len(kurulan_mesajlar)
 
 

@@ -32,3 +32,8 @@ v2/veri/v2_arsiv.pkl.gz
 v2/veri/telegram_config.json
 v2/veri/takip.kilit
 v2/veri/takip_log.txt
+v2/veri/misli_golge.csv
+v2/veri/altili_kupon.csv
+v2/veri/altili_karar_ani.csv
+v2/veri/altili_temettu.csv
+v2/veri/takip_gecis.txt
