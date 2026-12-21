@@ -53,7 +53,7 @@ v1'in 6 ayda doğruladığı şu 5 kural v2'nin **değişmez çekirdek yasasıd�
 1. **İzole Kurulum & v1 Geçişi:**  
    Yeni sistem `c:\Users\KURTİ\Desktop\projeler\at\v2\` altında sıfırdan kurulur. v1'in `veri/ham/` (1,11 GB) arşivini ve geçmiş CSV'lerini kopyalamadan **salt-okunur** kullanır. v2 doğrulama testlerini geçince v1 eksiksiz GitHub'a yedeklenip (`altili_kupon_ani.csv` dahil) dondurulur ve Windows görevi v2'ye devredilir.
 2. **Tam Kapsam + A / B / C Fırsat Derecesi:**  
-   İzinli 6 şehirdeki (`ISTANBUL, ANKARA, IZMIR, BURSA, KOCAELI, ANTALYA`) tüm **İngiliz + Arap** koşularına ve tüm Altılılara kesintisiz tahmin/kupon üretilir; böylece kesintisiz canlı veri birikmeye devam eder (4 şüpheli pist `ADANA, ELAZIG, DIYARBAKIR, SANLIURFA` dışarıda kalır). Her kupona otomatik **Fırsat Derecesi** basılır:
+   İzinli 7 şehirdeki (`ISTANBUL, ANKARA, IZMIR, BURSA, KOCAELI, ANTALYA, ADANA`) tüm **İngiliz + Arap** koşularına ve tüm Altılılara kesintisiz tahmin/kupon üretilir; böylece kesintisiz canlı veri birikmeye devam eder (3 şüpheli pist `ELAZIG, DIYARBAKIR, SANLIURFA` dışarıda kalır; Adana `EGITIM_EXCL` kapsamında eğitim ağırlıklarına dahil edilmez). Her kupona otomatik **Fırsat Derecesi** basılır:
    * **A (Hücum / Yüksek Değer):** Devir olan, sahte favorinin aşırı şiştiği veya modelin halktan keskin ayrıştığı bültenler.
    * **B (Standart Dengeli):** Normal fırsat bültenleri.
    * **C (Gözlem / Kalabalık):** Favorilerin gerçekten sağlam olduğu, düşük ikramiye beklentili bültenler.

@@ -37,7 +37,8 @@ NOTLAR_YOL = V2_VERI / "kisisel_notlar.csv"
 BASE = "https://ebayi.tjk.org/s/d"
 HEAD = {"User-Agent": "Mozilla/5.0 (at_v2 kisisel arastirma)"}
 
-EXCL = {"ADANA", "ELAZIG", "DIYARBAKIR", "SANLIURFA"}
+EXCL = {"ELAZIG", "DIYARBAKIR", "SANLIURFA"}
+EGITIM_EXCL = {"ADANA", "ELAZIG", "DIYARBAKIR", "SANLIURFA"}
 SEHIR_MAP = {
     "İSTANBUL": "ISTANBUL", "ISTANBUL": "ISTANBUL",
     "İZMİR": "IZMIR", "IZMIR": "IZMIR",
@@ -434,23 +435,30 @@ def arsiv_kur_v1den():
     return out
 
 
-def gunluk_guncelle(en_cok_gun=10):
-    """Arsivdeki son gunden dune kadar TJK sonuclarini ekler."""
+def gunluk_guncelle(en_cok_gun=10, zorla_gun=None):
+    """Arsivdeki son gunden dune kadar TJK sonuclarini ekler. zorla_gun verilirse eksik pistleri tamamlar."""
     d = arsiv_oku()
     dt_s = pd.to_datetime(d["tarih"], format="%d/%m/%Y", errors="coerce")
     son_gun = dt_s.max().date()
     dun = tr_bugun() - timedelta(days=1)
-    if son_gun >= dun:
+    if zorla_gun is None and son_gun >= dun:
         return d, 0
 
-    bas = max(son_gun + timedelta(days=1), dun - timedelta(days=en_cok_gun))
+    mevcut = set(zip(d["sehir"].astype(str), d["tarih"].astype(str)))
+    if zorla_gun is not None:
+        bas = dun - timedelta(days=zorla_gun)
+    else:
+        bas = max(son_gun + timedelta(days=1), dun - timedelta(days=en_cok_gun))
     yeni_parcalar = []
     cur = bas
     while cur <= dun:
         ymd = cur.strftime("%Y%m%d")
+        dmy = cur.strftime("%d/%m/%Y")
         pistler = yerli_pistler(ymd, kaynak="sonuclar")
         for pist, _ in pistler:
             if pist in EXCL:
+                continue
+            if (pist, dmy) in mevcut:
                 continue
             so = sonuc_cek(pist, ymd)
             if not so or so.get("_hata"):

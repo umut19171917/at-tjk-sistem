@@ -283,6 +283,7 @@ def egit_ve_onbellekle(arsiv_df=None):
     modeller = {}
     for irk in ("Ingiliz", "Arap"):
         f = kapsama_indir_ve_z(d, irk)
+        f = f[~f["sehir"].isin(getattr(va, "EGITIM_EXCL", va.EXCL))].copy()
         f["yil"] = f["dt"].dt.year
         tr_sub = f[f["yil"] <= egitim_son_yili - 1].copy()
         va_lam = f[f["yil"] == egitim_son_yili].copy()
