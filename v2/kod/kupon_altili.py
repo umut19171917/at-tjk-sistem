@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 3 Rasyonel Kol.
+kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 4 Kol.
 Kollar:
   - rasyonel_900        : 900 kombo (~1.125 TL)
   - rasyonel_1800       : 1.800 kombo (~2.250 TL) bagimsiz acgozlu
   - rasyonel_1800_taban : 900'un atlarini taban alip 1.800 komboya tamamlayan kapsayici kol
+  - zengin_900          : Kamudan sifir sizintili saf ZenginBot1 900 kombo (~1.125 TL)
 """
 import numpy as np
 
 A_ESIK = 2   # Sinif A icin gereken sahte-favori ayak sayisi (devir varsa zaten A)
-KOL_SIRASI = ("rasyonel_900", "rasyonel_1800", "rasyonel_1800_taban")
+KOL_SIRASI = ("rasyonel_900", "rasyonel_1800", "rasyonel_1800_taban", "zengin_900")
 
 
 def ekuri_gruplari_df(g):
@@ -28,14 +29,14 @@ def ekuri_gruplari_df(g):
     return [v for v in grp.values() if len(v) >= 2]
 
 
-def _ekuri_temizle_ayak(ayak_kayitlari, ek_grp):
+def _ekuri_temizle_ayak(ayak_kayitlari, ek_grp, puan_idx=1):
     """
     ayak_kayitlari: [(no, p_v2, agf_p, zengin_bot1), ...]
-    Ayni ekuriden yalniz en yuksek p_v2 olan kalir.
+    Ayni ekuriden yalniz en yuksek secili puana (1=p_v2, 3=zengin_bot1) sahip olan kalir.
     """
     if not ek_grp:
         return ayak_kayitlari
-    p_map = {n: p for n, p, _, _ in ayak_kayitlari}
+    p_map = {x[0]: x[puan_idx] for x in ayak_kayitlari}
     cikar = set()
     for gr in ek_grp:
         mevcut = [n for n in gr if n in p_map]
@@ -143,6 +144,16 @@ def kuponlari_kur(ayak_ham_listeleri, ekuri_listeleri, birim_tl, devir_tl=0.0):
     cikti.append({
         "kol": "rasyonel_1800_taban", "parca": 1, "secimler": sec_18t,
         "kombo": kom_18t, "bedel_tl": round(kom_18t * birim_tl, 2),
+    })
+
+    # 4) zengin_900: Kamudan sifir sizintili saf ZenginBot1 900 kombo (~1.125 TL)
+    temiz_zb = [_ekuri_temizle_ayak(ad, ekuri_listeleri[i], puan_idx=3) for i, ad in enumerate(ayak_ham_listeleri)]
+    puan_zb = [[(x[0], x[3]) for x in ad] for ad in temiz_zb]
+    sec_zb9 = acgozlu_dagit(puan_zb, 900)
+    kom_zb9 = int(np.prod([len(s) for s in sec_zb9]))
+    cikti.append({
+        "kol": "zengin_900", "parca": 1, "secimler": sec_zb9,
+        "kombo": kom_zb9, "bedel_tl": round(kom_zb9 * birim_tl, 2),
     })
 
     return sinif, sahte_fav, cikti

@@ -201,7 +201,7 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
                 for _, r in g.iterrows():
                     p_val = float(r["p_v2"])
                     ag_val = float(r["agf_p"]) if pd.notna(r["agf_p"]) else p_val
-                    zb_val = float(r["zengin_bot1"]) if pd.notna(r["zengin_bot1"]) else p_val
+                    zb_val = float(r["zengin_bot1"]) if pd.notna(r["zengin_bot1"]) else (1.0 / len(g))
                     sat.append((int(r["no"]), p_val, ag_val, zb_val))
                     yeni_a_satir.append({
                         "kayit_ts": ts, "tarih": tarih, "pist": pist, "seq": seq,
