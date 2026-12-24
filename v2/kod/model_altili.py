@@ -421,10 +421,7 @@ def canli_puanla(raw_df, tarih_iso, arsiv_df=None, onbellek=None, seq_map=None, 
             agf_ok = np.isfinite(ag).all() and ag.sum() > 50
             pa = np.maximum(ag / ag.sum(), 1e-6) if agf_ok else None
 
-            if dk_k <= 45 and kamu_ok and agf_ok:
-                ht = m["h_tam"]
-                sc = ht[0] * np.log(zb + EPS) + ht[1] * np.log(pm + EPS) + ht[2] * np.log(pa + EPS)
-            elif agf_ok:
+            if agf_ok:
                 ha = m["h_agf"]
                 sc = ha[0] * np.log(zb + EPS) + ha[1] * np.log(pa + EPS)
             elif kamu_ok:

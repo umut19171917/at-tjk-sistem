@@ -29,17 +29,21 @@ RAPOR_DIR = va.V2_KOK / "raporlar"
 RAPOR_DIR.mkdir(parents=True, exist_ok=True)
 PANEL_YOL = RAPOR_DIR / "panel.html"
 KUPON_YOL = va.V2_VERI / "altili_kupon.csv"
+ANI_YOL = va.V2_VERI / "altili_karar_ani.csv"
 TEM_YOL = va.V2_VERI / "altili_temettu.csv"
 TG_CFG_V2 = va.V2_VERI / "telegram_config.json"
 TG_CFG_V1 = va.V2_KOK.parent / "kod" / "telegram_config.json"
 
-KOL_SIRASI = ("rasyonel_900", "rasyonel_1800", "rasyonel_1800_taban", "zengin_900")
+AKTIF_KOLLAR = ("rasyonel_900", "rasyonel_1800_taban", "zengin_900")
+EMEKLI_KOLLAR = ("rasyonel_1800",)
+KOL_SIRASI = AKTIF_KOLLAR + EMEKLI_KOLLAR
 KOL_ADLARI = {
     "rasyonel_900": "Rasyonel 900 (~1.125 TL)",
-    "rasyonel_1800": "Rasyonel 1800 (~2.250 TL)",
     "rasyonel_1800_taban": "Rasyonel 1800 Taban-900 (~2.250 TL)",
     "zengin_900": "ZenginBot1 900 - Saf Form (~1.125 TL)",
+    "rasyonel_1800": "Rasyonel 1800 (Emekli)",
 }
+SINIF_ETIKET = {"A": "Sınıf A · Karışık", "B": "Sınıf B · Dengeli", "C": "Sınıf C · Favori"}
 
 
 def _tg_cfg():
@@ -72,12 +76,47 @@ def telegram_gonder(mesaj):
 
 
 def telegram_kurulum_gonder(tarih, pist, seq, sinif, kuponlar):
-    sat = [f"ALTILI KURULDU | {tarih} {pist} {seq}. Altili [Sinif {sinif}]", ""]
+    etiket_s = SINIF_ETIKET.get(sinif, f"Sinif {sinif}")
+    sat = [f"ALTILI KURULDU | {tarih} {pist} {seq}. Altili [{etiket_s}]", ""]
     for kp in kuponlar:
         diz = " / ".join(",".join(str(x) for x in s) for s in kp["secimler"])
         etiket = f"{kp['kol']} (P{kp['parca']})" if kp["parca"] > 1 else kp["kol"]
         sat.append(f"- {etiket}: {diz} ({kp['bedel_tl']:,.0f} TL)")
     return telegram_gonder("\n".join(sat))
+
+
+def _ani_indeksle():
+    """altili_karar_ani.csv'den (agf_map, sinif_map) uretir."""
+    if not ANI_YOL.exists():
+        return {}, {}
+    try:
+        df = pd.read_csv(ANI_YOL, low_memory=False)
+    except Exception:
+        return {}, {}
+    if df.empty:
+        return {}, {}
+    agf_map = {}
+    sinif_map = {}
+    for (trh, pst, seq, ay), g in df.groupby(["tarih", "pist", "seq", "ayak"], sort=False):
+        s_agf = pd.to_numeric(g["agf_p"], errors="coerce")
+        ranks = s_agf.rank(ascending=False, method="min")
+        for idx, r in g.iterrows():
+            no_v = pd.to_numeric(r.get("no"), errors="coerce")
+            av = s_agf.loc[idx]
+            rv = ranks.loc[idx]
+            if pd.notna(no_v) and pd.notna(av) and pd.notna(rv):
+                agf_map[(str(trh), str(pst), int(seq), int(ay), int(no_v))] = (int(rv), float(av) * 100.0)
+    for (trh, pst, seq), g in df.groupby(["tarih", "pist", "seq"], sort=False):
+        max_ps = [float(pd.to_numeric(ga["p_v2"], errors="coerce").max()) for _, ga in g.groupby("ayak")]
+        if len(max_ps) == 6 and all(np.isfinite(x) for x in max_ps):
+            p_fav = float(np.prod(max_ps))
+            if p_fav < 0.00075:
+                sinif_map[(str(trh), str(pst), int(seq))] = "A"
+            elif p_fav >= 0.00135:
+                sinif_map[(str(trh), str(pst), int(seq))] = "C"
+            else:
+                sinif_map[(str(trh), str(pst), int(seq))] = "B"
+    return agf_map, sinif_map
 
 
 def _ozet_hesapla(kup_df, tem_df):
@@ -120,11 +159,13 @@ def _ozet_hesapla(kup_df, tem_df):
             "tem_tl": tem_tl, "parcalar": parcalar,
         })
 
-    # Kol bazli genel toplam
+    # Kol bazli genel toplam (aktif kollar hep gorunur; emekli kol yalniz gecmis kaydi varsa)
     toplamlar = []
     for kol in KOL_SIRASI:
         sub = [x for x in olaylar if x["kol"] == kol and x["tam"]]
         n = len(sub)
+        if kol in EMEKLI_KOLLAR and n == 0:
+            continue
         n6 = sum(1 for x in sub if x["max_tut"] == 6)
         n5 = sum(1 for x in sub if x["max_tut"] == 5)
         bed = sum(x["bedel"] for x in sub)
@@ -132,7 +173,7 @@ def _ozet_hesapla(kup_df, tem_df):
         net = od - bed
         roi = (od / bed - 1.0) * 100.0 if bed > 0 else 0.0
         toplamlar.append({
-            "kol": kol, "ad": KOL_ADLARI.get(kol, kol),
+            "kol": kol, "ad": KOL_ADLARI.get(kol, kol), "emekli": kol in EMEKLI_KOLLAR,
             "n": n, "n6": n6, "n5": n5, "bedel": bed, "odul": od, "net": net, "roi": roi,
         })
     return toplamlar, olaylar
@@ -141,7 +182,7 @@ def _ozet_hesapla(kup_df, tem_df):
 def telegram_sonuc_gonder(tarih, pist, seq, tem_tl, kup_df, tem_df):
     toplamlar, olaylar = _ozet_hesapla(kup_df, tem_df)
     sat = [f"ALTILI BITTI | {tarih} {pist} {seq}. Altili | Temettu: {tem_tl:,.0f} TL", ""]
-    for kol in KOL_SIRASI:
+    for kol in AKTIF_KOLLAR:
         ev = [x for x in olaylar if x["tarih"] == tarih and x["pist"] == pist and x["seq"] == seq and x["kol"] == kol]
         if not ev:
             continue
@@ -150,7 +191,9 @@ def telegram_sonuc_gonder(tarih, pist, seq, tem_tl, kup_df, tem_df):
     sat.append("")
     sat.append("GENEL TOPLAM:")
     for t in toplamlar:
-        sat.append(f"- {t['kol']}: {t['net']:+,.0f} TL ({t['roi']:+.1f}%) [{t['n']} bulten, {t['n6']}x 6/6]")
+        if t.get("emekli"):
+            continue
+        sat.append(f"- {t['kol']}: {t['net']:+,.0f} TL ({t['roi']:+.1f}%) [{t['n']} altili, {t['n6']}x 6/6]")
     return telegram_gonder("\n".join(sat))
 
 
@@ -158,6 +201,7 @@ def html_yaz():
     kup_df = pd.read_csv(KUPON_YOL, low_memory=False, dtype={"kazanan": str, "sonuclandi": str, "secim": str}) if KUPON_YOL.exists() else pd.DataFrame()
     tem_df = pd.read_csv(TEM_YOL, low_memory=False) if TEM_YOL.exists() else pd.DataFrame()
     toplamlar, olaylar = _ozet_hesapla(kup_df, tem_df)
+    agf_map, sinif_map = _ani_indeksle()
 
     ts = va.tr_simdi().strftime("%d.%m.%Y %H:%M")
 
@@ -165,8 +209,9 @@ def html_yaz():
     ozet_rows = []
     for t in toplamlar:
         cls = "pos" if t["net"] > 0 else ("neg" if t["net"] < 0 else "")
+        tr_cls = " class='muted'" if t.get("emekli") else ""
         ozet_rows.append(
-            f"<tr><td><strong>{html.escape(t['ad'])}</strong></td>"
+            f"<tr{tr_cls}><td><strong>{html.escape(t['ad'])}</strong></td>"
             f"<td class='num'>{t['n']}</td><td class='num'>{t['n6']}</td><td class='num'>{t['n5']}</td>"
             f"<td class='num'>{t['bedel']:,.1f} TL</td><td class='num'>{t['odul']:,.1f} TL</td>"
             f"<td class='num {cls}'><strong>{t['net']:+,.1f} TL ({t['roi']:+.1f}%)</strong></td></tr>"
@@ -182,7 +227,8 @@ def html_yaz():
     kartlar_html = []
     for (trh, pst, seq) in sorted(bulten_map.keys(), reverse=True):
         ev_list = bulten_map[(trh, pst, seq)]
-        sinif = ev_list[0]["sinif"]
+        sinif = sinif_map.get((trh, pst, seq), ev_list[0]["sinif"])
+        sinif_lbl = SINIF_ETIKET.get(sinif, f"Sınıf {sinif}")
         tem_tl = ev_list[0]["tem_tl"]
         tem_txt = f"Temettü: <strong>{tem_tl:,.2f} TL</strong>" if tem_tl > 0 else "Temettü: bekleniyor"
 
@@ -195,6 +241,7 @@ def html_yaz():
             dur_txt = f"<b>{ev['max_tut']}/6</b>" if ev["tam"] else "açık"
             if ev["tam"] and ev["max_tut"] == 6:
                 dur_txt = f"<span class='pos'><b>6/6 (+{ev['odul']:,.0f} TL)</b></span>"
+            kol_etiket = f"{kol} (Emekli)" if kol in EMEKLI_KOLLAR else kol
 
             for pno, gp in ev["parcalar"]:
                 p_lbl = f" (P{pno})" if len(ev["parcalar"]) > 1 else ""
@@ -206,21 +253,34 @@ def html_yaz():
                     if k_val.endswith(".0"):
                         k_val = k_val[:-2]
                     kaz = html.escape(k_val if k_val and k_val != "nan" else "…")
+                    agf_ek = ""
+                    if k_val and k_val not in ("nan", "IPTAL"):
+                        ayak_i = int(pd.to_numeric(r["ayak"], errors="coerce") or 0)
+                        k_nos = []
+                        for part in k_val.split(","):
+                            try:
+                                k_nos.append(int(float(part.strip())))
+                            except ValueError:
+                                pass
+                        adaylar = [agf_map[(trh, pst, seq, ayak_i, kn)] for kn in k_nos if (trh, pst, seq, ayak_i, kn) in agf_map]
+                        if adaylar:
+                            agf_sira, agf_pct = max(adaylar, key=lambda x: x[1])
+                            agf_ek = f" · AGF {agf_sira}. (%{agf_pct:.1f})"
                     if pd.isna(tut):
                         c = "wait"
                     elif int(tut) == 1:
                         c = "hit"
                     else:
                         c = "miss"
-                    hucreler.append(f"<td class='{c}'><div class='sec'>{sec}</div><div class='kaz'>K: {kaz}</div></td>")
+                    hucreler.append(f"<td class='{c}'><div class='sec'>{sec}</div><div class='kaz'>K: {kaz}{agf_ek}</div></td>")
                 kol_satirlari.append(
-                    f"<tr><td class='kname'>{html.escape(kol)}{p_lbl}<div class='muted'>{ev['bedel']:,.0f} TL · {dur_txt}</div></td>"
+                    f"<tr><td class='kname'>{html.escape(kol_etiket)}{p_lbl}<div class='muted'>{ev['bedel']:,.0f} TL · {dur_txt}</div></td>"
                     + "".join(hucreler) + "</tr>"
                 )
 
         kartlar_html.append(
             f"<div class='card'><div class='card-h'><span><b>{html.escape(trh)}</b> · {html.escape(pst)} {seq}. Altılı "
-            f"<span class='badge badge-{html.escape(sinif)}'>Sınıf {html.escape(sinif)}</span></span>"
+            f"<span class='badge badge-{html.escape(sinif)}'>{html.escape(sinif_lbl)}</span></span>"
             f"<span>{tem_txt}</span></div>"
             f"<table class='leg-tbl'><thead><tr><th>Kol</th><th>1. Ayak</th><th>2. Ayak</th><th>3. Ayak</th><th>4. Ayak</th><th>5. Ayak</th><th>6. Ayak</th></tr></thead>"
             f"<tbody>{''.join(kol_satirlari)}</tbody></table></div>"
@@ -267,9 +327,9 @@ def html_yaz():
   <h1>TJK Altılı v2 — Sade Takip Paneli</h1>
   <div class="sub">Son güncelleme: {ts} · 5 dk'da bir otomatik yenilenir</div>
   <div class="card">
-    <div class="card-h"><strong>Genel Toplam (Tam Sonuçlanmış Bültenler)</strong></div>
+    <div class="card-h"><strong>Genel Toplam (Tam Sonuçlanmış Altılılar)</strong></div>
     <table>
-      <thead><tr><th>Kol</th><th class='num'>Bülten</th><th class='num'>6/6</th><th class='num'>5/6</th><th class='num'>Toplam Maliyet</th><th class='num'>Toplam Ödül</th><th class='num'>Net Kâr/Zarar (ROI)</th></tr></thead>
+      <thead><tr><th>Kol</th><th class='num'>Altılı</th><th class='num'>6/6</th><th class='num'>5/6</th><th class='num'>Toplam Maliyet</th><th class='num'>Toplam Ödül</th><th class='num'>Net Kâr/Zarar (ROI)</th></tr></thead>
       <tbody>{''.join(ozet_rows)}</tbody>
     </table>
   </div>

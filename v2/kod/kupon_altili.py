@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 4 Kol.
+kupon_altili.py — v2 Modül 3: K162 Eküri Tekilleştirme + A/B/C Derece + 3 Aktif Kol.
 Kollar:
   - rasyonel_900        : 900 kombo (~1.125 TL)
-  - rasyonel_1800       : 1.800 kombo (~2.250 TL) bagimsiz acgozlu
   - rasyonel_1800_taban : 900'un atlarini taban alip 1.800 komboya tamamlayan kapsayici kol
   - zengin_900          : Kamudan sifir sizintili saf ZenginBot1 900 kombo (~1.125 TL)
 """
 import numpy as np
 
-A_ESIK = 2   # Sinif A icin gereken sahte-favori ayak sayisi (devir varsa zaten A)
-KOL_SIRASI = ("rasyonel_900", "rasyonel_1800", "rasyonel_1800_taban", "zengin_900")
+# Bulten karisiklik esikleri: P_fav = 6 ayagin en yuksek p_v2 carpimi
+A_PFAV_ESIK = 0.00075   # P_fav < 0.00075 (veya devir > 0) -> Sinif A (Karisik)
+C_PFAV_ESIK = 0.00135   # P_fav >= 0.00135                  -> Sinif C (Favori)
+KOL_SIRASI = ("rasyonel_900", "rasyonel_1800_taban", "zengin_900")
 
 
 def ekuri_gruplari_df(g):
@@ -85,29 +86,28 @@ def acgozlu_dagit(puan_listeleri, max_kombo, baslangic_k=None):
 def bulten_derecelendir(ayak_listeleri, devir_tl=0.0):
     """
     ayak_listeleri: 6 ayak icin ekurisi temizlenmis [(no, p_v2, agf_p, zengin_bot1), ...]
-    Doner: (sinif: 'A'|'B'|'C', sahte_fav_ayaklar: [(ayak_idx, fav_no, fark), ...])
+    Doner: (sinif: 'A'|'B'|'C', karisik_ayaklar: [(ayak_idx, fav_no, max_p), ...])
+    Sinif A: Karisik / yuksek ikramiye adayi (devir > 0 veya P_fav < 0.00075)
+    Sinif B: Dengeli (0.00075 <= P_fav < 0.00135)
+    Sinif C: Favori agirlikli (P_fav >= 0.00135)
     """
-    sahte_fav = []
-    saglam_fav = 0
+    karisik = []
+    p_fav = 1.0
     for i, ad in enumerate(ayak_listeleri):
         if not ad:
             continue
-        by_agf = max(ad, key=lambda x: x[2])
-        fav_no, fav_p, fav_agf, fav_zb = by_agf
-        fark = fav_agf - fav_zb
-        if fav_agf >= 0.30 and fark >= 0.10:
-            sahte_fav.append((i, fav_no, fark))
-        elif fav_agf >= 0.35 and fav_p >= 0.32:
-            saglam_fav += 1
+        fav_no, fav_p, _, _ = max(ad, key=lambda x: x[1])
+        p_fav *= max(float(fav_p), 1e-6)
+        if fav_p < 0.28:
+            karisik.append((i, fav_no, fav_p))
 
-    sahte_fav.sort(key=lambda x: -x[2])
-    if devir_tl > 0 or len(sahte_fav) >= A_ESIK:
+    if devir_tl > 0 or p_fav < A_PFAV_ESIK:
         sinif = "A"
-    elif len(sahte_fav) == 0 and saglam_fav >= 2:
+    elif p_fav >= C_PFAV_ESIK:
         sinif = "C"
     else:
         sinif = "B"
-    return sinif, sahte_fav
+    return sinif, karisik
 
 
 def kuponlari_kur(ayak_ham_listeleri, ekuri_listeleri, birim_tl, devir_tl=0.0):
@@ -130,15 +130,7 @@ def kuponlari_kur(ayak_ham_listeleri, ekuri_listeleri, birim_tl, devir_tl=0.0):
         "kombo": kom_9, "bedel_tl": round(kom_9 * birim_tl, 2),
     })
 
-    # 2) rasyonel_1800: 1.800 kombo (~2.250 TL)
-    sec_18 = acgozlu_dagit(puan_v2, 1800)
-    kom_18 = int(np.prod([len(s) for s in sec_18]))
-    cikti.append({
-        "kol": "rasyonel_1800", "parca": 1, "secimler": sec_18,
-        "kombo": kom_18, "bedel_tl": round(kom_18 * birim_tl, 2),
-    })
-
-    # 3) rasyonel_1800_taban: 900'un atlarini taban alip 1.800 komboya tamamlar (1800_taban >= 900)
+    # 2) rasyonel_1800_taban: 900'un atlarini taban alip 1.800 komboya tamamlar (1800_taban >= 900)
     sec_18t = acgozlu_dagit(puan_v2, 1800, baslangic_k=[len(s) for s in sec_9])
     kom_18t = int(np.prod([len(s) for s in sec_18t]))
     cikti.append({
@@ -146,7 +138,7 @@ def kuponlari_kur(ayak_ham_listeleri, ekuri_listeleri, birim_tl, devir_tl=0.0):
         "kombo": kom_18t, "bedel_tl": round(kom_18t * birim_tl, 2),
     })
 
-    # 4) zengin_900: Kamudan sifir sizintili saf ZenginBot1 900 kombo (~1.125 TL)
+    # 3) zengin_900: Kamudan sifir sizintili saf ZenginBot1 900 kombo (~1.125 TL)
     temiz_zb = [_ekuri_temizle_ayak(ad, ekuri_listeleri[i], puan_idx=3) for i, ad in enumerate(ayak_ham_listeleri)]
     puan_zb = [[(x[0], x[3]) for x in ad] for ad in temiz_zb]
     sec_zb9 = acgozlu_dagit(puan_zb, 900)

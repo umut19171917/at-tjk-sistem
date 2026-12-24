@@ -248,7 +248,7 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
         if not kurulan_mesajlar:
             print("Bugun izinli pistlerde Altili penceresi bulunamadi.")
         for idx, (pist, seq, sinif, sf_say, kuponlar) in enumerate(kurulan_mesajlar):
-            print(f"\n{pist} {seq}. Altili [Sinif {sinif} · sahte_fav={sf_say}]:")
+            print(f"\n{pist} {seq}. Altili [Sinif {sinif} · karisik_ayak={sf_say}]:")
             for kp in kuponlar:
                 sat = " / ".join(",".join(str(x) for x in s) for s in kp["secimler"])
                 print(f"  {kp['kol']} (P{kp['parca']}): {sat}  [{kp['kombo']} kombo · {kp['bedel_tl']:,.2f} TL]")
@@ -267,7 +267,7 @@ def _kupon_kur_gecisi(pistler, ymd, tarih, dk_esik=20, test_modu=False):
         pa.html_yaz()
     for pist, seq, sinif, sf_say, kuponlar in kurulan_mesajlar:
         pa.telegram_kurulum_gonder(tarih, pist, seq, sinif, kuponlar)
-        logla(f"altili kuruldu: {tarih} {pist} {seq}. Altili [Sinif {sinif}, sf={sf_say}] ({len(kuponlar)} kupon)")
+        logla(f"altili kuruldu: {tarih} {pist} {seq}. Altili [Sinif {sinif}, karisik={sf_say}] ({len(kuponlar)} kupon)")
     # Misli golge kaydi (fail-safe; kupon/panel/telegram tamamlandiktan sonra)
     for ts_g, pst_g, seq_g, g_atlar in golge_isler:
         try:
